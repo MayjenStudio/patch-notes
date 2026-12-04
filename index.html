@@ -90,6 +90,30 @@ ul.plain { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; max-width: 6
 .sets .done { color: var(--added); font-weight: 600; }
 .sets .todo { color: var(--muted); }
 .small { font-size: 0.85rem; color: var(--muted); }
+
+.xp-bar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.85rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; background: var(--muted); }
+.dot.mesh { background: var(--accent); } .dot.rig { background: var(--fixed); } .dot.mat { background: var(--changed); } .dot.tex { background: var(--added); }
+.xp { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; overflow-x: auto; }
+.xp details { min-width: 0; }
+.xp summary { list-style: none; display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; cursor: pointer; user-select: none; }
+.xp summary::-webkit-details-marker { display: none; }
+.xp summary:hover { background: var(--code-bg); }
+.xp summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.xp .chev { width: 10px; height: 10px; flex: none; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .15s; margin-right: 2px; }
+.xp details[open] > summary .chev { transform: rotate(45deg); }
+.xp .fold { width: 20px; height: 16px; flex: none; fill: var(--accent); opacity: .85; }
+.xp .fname { font: 500 0.92rem var(--font-mono); white-space: nowrap; }
+.xp .root > summary .fname { font-weight: 600; }
+.xp .fnote { font-size: 0.8rem; color: var(--accent); background: var(--accent-soft); padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.xp .count { margin-left: auto; font-size: 0.78rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.xp .kids { margin-left: 17px; padding-left: 12px; border-left: 1px solid var(--line); display: grid; gap: 1px; }
+.xp .file { display: flex; align-items: center; gap: 10px; padding: 3px 8px 3px 30px; font: 0.84rem var(--font-mono); white-space: nowrap; }
+.xp .file .kind { margin-left: auto; padding-left: 16px; font: 0.76rem var(--font-body); color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .xp .chev { transition: none; } }
+@media (max-width: 520px) { .xp .file .kind, .xp .count { display: none; } }
 [hidden] { display: none !important; }
 </style>
 </head>
@@ -138,22 +162,16 @@ ul.plain { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; max-width: 6
     <section id="structure">
       <h2>New folder structure</h2>
       <p>Everything from Mayjen Studio sits in one folder: one folder per set, plus <code>Shared</code> for files that several sets use. Each set still works on its own.</p>
-<pre class="tree"><span class="d">Content/MayjenStudio/</span>
-  <span class="d">StylizedCharacters/</span>          <span class="c">one folder per set</span>
-    Body/BodyA, Body/BodyB
-    Heads/Head_01
-    Eyes/Eyes_01
-    Hairstyles/Hairstyle_01, Hairstyle_02
-    Beards/Beard_01
-    Mustaches/Mustache_01
-    Eyebrows/Eyebrows_01
-    Makeup
-  <span class="d">Shared/</span>                      <span class="c">used by several sets</span>
-    Input
-    Textures
-    Demo/Levels, Demo/Characters, Demo/Animations</pre>
+<div class="xp-bar">
+        <div class="legend" aria-label="Asset types">
+          <span><i class="dot mesh"></i>Mesh</span><span><i class="dot rig"></i>Skeleton, physics</span><span><i class="dot mat"></i>Material</span><span><i class="dot tex"></i>Texture</span><span><i class="dot other"></i>Demo, input</span>
+        </div>
+        <div class="filters"><button type="button" id="xp-open">Expand all</button><button type="button" id="xp-close">Collapse all</button></div>
+      </div>
+      <div class="xp" id="xp" aria-label="Folder tree, click a folder to open it"></div>
+      <p class="small">Click a folder to open it. The tree shows the real content of Stylized Characters.</p>
       <ul class="plain">
-        <li>Every element has its own folder with its meshes and the subfolders <code>Materials</code>, <code>Textures</code> and <code>Rigs</code>.</li>
+        <li>Every element has its own folder: meshes, skeletons and physics assets inside it, materials and textures in the subfolders <code>Materials</code> and <code>Textures</code>.</li>
         <li>Sets with clothing keep it in <code>Outfit/BodyA</code> and <code>Outfit/BodyB</code>; weapons, tools and items are in <code>Weapons</code>, <code>Tools</code> and <code>Items</code>.</li>
         <li>The body is a separate word in every name: <code>SKM_BodyA_Hairstyle_01</code>, <code>T_BodyA_Beard_01_N</code>. A name without it means the asset is shared by both bodies, like <code>T_Hairstyle_01_N</code>.</li>
         <li>The demo level of a set is <code>Shared/Demo/Levels/L_&lt;SetName&gt;_Preview</code>, for example <code>L_StylizedCharacters_Preview</code>.</li>
@@ -216,7 +234,7 @@ ul.plain { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; max-width: 6
 </div>
 <script>
 (function () {
-  var buttons = document.querySelectorAll('.filters button');
+  var buttons = document.querySelectorAll('.filters button[data-f]');
   function apply(f) {
     buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.f === f)); });
     document.querySelectorAll('.entries li').forEach(function (li) { li.hidden = f !== 'all' && li.dataset.t !== f; });
@@ -224,6 +242,74 @@ ul.plain { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; max-width: 6
     document.querySelectorAll('.set').forEach(function (s) { s.hidden = !s.querySelector('.day:not([hidden])'); });
   }
   buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.f); }); });
+})();
+</script>
+<script>
+(function () {
+  function x(a, list, b) { return list.map(function (v) { return a + v + (b || ''); }); }
+  var maps = ['Grayscale', 'M_R_AO', 'N'], mapsId = ['Grayscale', 'ID_01', 'M_R_AO', 'N'], abc = ['a', 'b', 'c'];
+  var parts = ['', '_arms', '_feet', '_fingers', '_hands', '_legs_01', '_legs_02', '_legs_03', '_torso'];
+  function D(name, kids, note, open) { return { name: name, kids: kids, note: note, open: open }; }
+  function body(b, extra) {
+    return D('Body' + b, [].concat(x('SKM_Body' + b, parts), ['SK_Body' + b, 'PA_Body' + b], extra, [
+      D('Materials', (b === 'A' ? ['M_Body_Base'] : []).concat(x('MI_Body' + b + '_', abc), x('MI_Body' + b + '_NoUnderwear_', abc))),
+      D('Textures', x('T_Body' + b + '_01_', mapsId).concat(x('T_Body' + b + '_01_NoUnderwear_', mapsId)))]));
+  }
+  var tree = D('Content/MayjenStudio', [
+    D('StylizedCharacters', [
+      D('Body', [body('A', ['ABP_BodyA_PostProcess', 'ABP_BodyA_Hair_PhysicsPostProcess']), body('B', ['ABP_BodyB_Hair_PhysicsPostProcess'])]),
+      D('Heads', [D('Head_01', ['SKM_BodyA_Head_01', 'SKM_BodyB_Head_01',
+        D('Materials', ['M_Head_Base'].concat(x('MI_BodyA_Head_01_', abc), x('MI_BodyB_Head_01_', abc))),
+        D('Textures', x('T_BodyA_Head_01_', mapsId).concat(x('T_BodyB_Head_01_', mapsId)))])]),
+      D('Eyes', [D('Eyes_01', [D('Materials', ['M_Eyes_Base'].concat(x('MI_Eyes_01_', abc))),
+        D('Textures', x('T_Eyes_01_', ['Grayscale', 'ID_01', 'M_R', 'N', 'Glare_Mask']))])]),
+      D('Hairstyles', [
+        D('Hairstyle_01', ['SKM_BodyA_Hairstyle_01', 'SKM_BodyB_Hairstyle_01', 'SK_BodyA_Hairstyle_01', 'SK_BodyB_Hairstyle_01', 'PA_BodyA_Hairstyle_01', 'PA_BodyB_Hairstyle_01',
+          D('Materials', ['M_Hairstyle_Base'].concat(x('MI_Hairstyle_01_', abc))), D('Textures', x('T_Hairstyle_01_', maps))], null, true),
+        D('Hairstyle_02', [].concat(x('SKM_BodyA_Hairstyle_02_', ['a', 'b']), x('SKM_BodyB_Hairstyle_02_', ['a', 'b']), x('SK_BodyA_Hairstyle_02_', ['a', 'b']), x('SK_BodyB_Hairstyle_02_', ['a', 'b']), x('PA_BodyA_Hairstyle_02_', ['a', 'b']), x('PA_BodyB_Hairstyle_02_', ['a', 'b']),
+          [D('Materials', x('MI_Hairstyle_02_', abc)), D('Textures', x('T_Hairstyle_02_', maps))]))], null, true),
+      D('Beards', [D('Beard_01', ['SKM_BodyA_Beard_01', 'SK_BodyA_Beard_01', D('Materials', x('MI_BodyA_Beard_01_', abc)), D('Textures', x('T_BodyA_Beard_01_', maps))])]),
+      D('Mustaches', [D('Mustache_01', ['SKM_BodyA_Mustache_01', 'SK_BodyA_Mustache_01', D('Materials', x('MI_BodyA_Mustache_01_', abc)), D('Textures', x('T_BodyA_Mustache_01_', maps))])]),
+      D('Eyebrows', [D('Eyebrows_01', ['SKM_BodyA_Eyebrows_01', 'SKM_BodyB_Eyebrows_01',
+        D('Materials', x('MI_BodyA_Eyebrows_01_', abc).concat(x('MI_BodyB_Eyebrows_01_', abc))),
+        D('Textures', x('T_BodyA_Eyebrows_01_', maps).concat(x('T_BodyB_Eyebrows_01_', maps)))])]),
+      D('Makeup', ['T_BodyA_Head_Blush_01_Mask', 'T_BodyA_Head_Lipstick_01', 'T_BodyB_Head_Blush_01_Mask', 'T_BodyB_Head_Eyeliner_01_Mask', 'T_BodyB_Head_Eyeshadow_01_Mask', 'T_BodyB_Head_Lipstick_01_Mask', 'T_BodyB_Head_01_Eyelashes_01_Mask', 'T_Head_Eyelashes_01_Mask'])
+    ], 'one folder per set', true),
+    D('Shared', [
+      D('Input', ['IMC_Default', D('Actions', ['IA_Jump', 'IA_Look', 'IA_Move'])]),
+      D('Textures', ['T_Empty_Mask']),
+      D('Demo', [
+        D('Levels', ['L_StylizedCharacters_Preview', 'L_StylizedCharacters_Preview_BuiltData']),
+        D('Characters', ['BP_BodyA_StylizedCharacters_ThirdPerson', 'BP_BodyB_StylizedCharacters_ThirdPerson', 'BP_BodyA_StylizedCharacters_Preview', 'BP_BodyB_StylizedCharacters_Preview', 'BP_StylizedCharacters_GameMode']),
+        D('Animations', ['A', 'B'].map(function (b) { return D('Body' + b, ['ABP_Body' + b, 'BS_Body' + b + '_WalkRun'].concat(x('A_Body' + b + '_', ['Idle', 'Walk_Fwd', 'Walk_InPlace', 'Run_Fwd', 'Jump', 'Fall_Loop', 'Land']))); })
+          .concat([D('Poses', x('A_BodyA_Pose_0', [1, 2, 3, 4]).concat(x('A_BodyB_Pose_0', [1, 2, 3, 4, 5, 6])))]))
+      ])
+    ], 'used by several sets', true)
+  ], null, true);
+  var kinds = [['SKM_', 'mesh', 'Skeletal Mesh'], ['SK_', 'rig', 'Skeleton'], ['PA_', 'rig', 'Physics Asset'], ['ABP_', 'rig', 'Anim Blueprint'], ['MI_', 'mat', 'Material Instance'], ['M_', 'mat', 'Material'], ['T_', 'tex', 'Texture'], ['BP_', 'other', 'Blueprint'], ['BS_', 'other', 'Blend Space'], ['L_', 'other', 'Level'], ['A_', 'other', 'Animation'], ['IA_', 'other', 'Input Action'], ['IMC_', 'other', 'Input Mapping']];
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function total(n) { return n.kids.reduce(function (s, k) { return s + (typeof k === 'string' ? 1 : total(k)); }, 0); }
+  function render(n, root) {
+    var d = el('details', root ? 'root' : ''); d.open = !!n.open;
+    var s = el('summary'); s.appendChild(el('span', 'chev'));
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 20 16'); svg.setAttribute('class', 'fold'); svg.setAttribute('aria-hidden', 'true');
+    var path = document.createElementNS('http://www.w3.org/2000/svg', 'path'); path.setAttribute('d', 'M1 2.5A1.5 1.5 0 0 1 2.5 1h4.6l2 2.2h8.4A1.5 1.5 0 0 1 19 4.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 1 13.5z'); svg.appendChild(path); s.appendChild(svg);
+    s.appendChild(el('span', 'fname', n.name));
+    if (n.note) s.appendChild(el('span', 'fnote', n.note));
+    var t = total(n); s.appendChild(el('span', 'count', t + (t === 1 ? ' asset' : ' assets')));
+    d.appendChild(s);
+    var k = el('div', 'kids');
+    n.kids.filter(function (c) { return typeof c !== 'string'; }).forEach(function (c) { k.appendChild(render(c)); });
+    n.kids.filter(function (c) { return typeof c === 'string'; }).forEach(function (f) {
+      var kind = kinds.filter(function (q) { return f.indexOf(q[0]) === 0; })[0] || ['', 'other', 'Asset'];
+      var r = el('div', 'file'); r.appendChild(el('i', 'dot ' + kind[1])); r.appendChild(el('span', null, f)); r.appendChild(el('span', 'kind', kind[2])); k.appendChild(r);
+    });
+    d.appendChild(k); return d;
+  }
+  var host = document.getElementById('xp'); host.appendChild(render(tree, true));
+  function setAll(v) { host.querySelectorAll('details').forEach(function (d) { d.open = v; }); if (!v) host.querySelector('details').open = true; }
+  document.getElementById('xp-open').addEventListener('click', function () { setAll(true); });
+  document.getElementById('xp-close').addEventListener('click', function () { setAll(false); });
 })();
 </script>
 </body>
