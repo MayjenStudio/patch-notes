@@ -114,6 +114,22 @@ ul.plain { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; max-width: 6
 .xp .file .kind { margin-left: auto; padding-left: 16px; font: 0.76rem var(--font-body); color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .xp .chev { transition: none; } }
 @media (max-width: 520px) { .xp .file .kind, .xp .count { display: none; } }
+
+.anat { display: flex; flex-wrap: wrap; gap: 6px; align-items: stretch; }
+.anat .seg { display: grid; gap: 4px; justify-items: center; padding: 10px 14px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); position: relative; }
+.anat .seg + .seg::before { content: "_"; position: absolute; left: -7px; top: 9px; font: 500 1.05rem var(--font-mono); color: var(--muted); width: 8px; text-align: center; }
+.anat b { font: 500 1.05rem var(--font-mono); }
+.anat span { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.anat .p1 { border-bottom: 3px solid var(--muted); } .anat .p2 { border-bottom: 3px solid var(--accent); } .anat .p3 { border-bottom: 3px solid var(--changed); } .anat .p4 { border-bottom: 3px solid var(--added); } .anat .p5 { border-bottom: 3px solid var(--fixed); }
+.cols { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.tw { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.tw table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+.tw caption { text-align: left; padding: 12px 14px 8px; font: 500 1rem var(--font-display); }
+.tw th, .tw td { text-align: left; padding: 7px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+.tw th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
+.tw td:first-child { white-space: nowrap; }
+.ba td:nth-child(2) code { background: var(--added-bg); color: var(--added); }
+.ba td:nth-child(3) { color: var(--muted); }
 [hidden] { display: none !important; }
 </style>
 </head>
@@ -176,6 +192,25 @@ ul.plain { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; max-width: 6
         <li>The body is a separate word in every name: <code>SKM_BodyA_Hairstyle_01</code>, <code>T_BodyA_Beard_01_N</code>. A name without it means the asset is shared by both bodies, like <code>T_Hairstyle_01_N</code>.</li>
         <li>The demo level of a set is <code>Shared/Demo/Levels/L_&lt;SetName&gt;_Preview</code>, for example <code>L_StylizedCharacters_Preview</code>.</li>
       </ul>
+    </section>
+
+    <section id="naming">
+      <h2>New naming</h2>
+      <p>Every asset name is built from the same parts in the same order, so you can read what an asset is and which body it fits without opening it.</p>
+      <div class="anat"><div class="seg p1"><b>SKM</b><span>type</span></div><div class="seg p2"><b>BodyA</b><span>body</span></div><div class="seg p3"><b>Hairstyle</b><span>element</span></div><div class="seg p4"><b>02</b><span>number</span></div><div class="seg p5"><b>a</b><span>variant</span></div></div>
+      <div class="anat"><div class="seg p1"><b>T</b><span>type</span></div><div class="seg p2"><b>BodyA</b><span>body</span></div><div class="seg p3"><b>Beard</b><span>element</span></div><div class="seg p4"><b>01</b><span>number</span></div><div class="seg p5"><b>N</b><span>texture map</span></div></div>
+      <ul class="plain">
+        <li><strong>Body</strong> is <code>BodyA</code> or <code>BodyB</code>. A name without it is shared by both bodies: <code>T_Hairstyle_01_N</code>, <code>MI_Eyes_01_a</code>.</li>
+        <li><strong>Number</strong> always has two digits: <code>Head_01</code>, <code>Beard_13</code>.</li>
+        <li><strong>Variant</strong> is a letter. Material Instances always have one (<code>MI_BodyA_Beard_01_a</code>); meshes only when there are several versions (<code>SKM_BodyA_Hairstyle_02_a</code>, <code>_b</code>).</li>
+        <li><strong>Clothing</strong> adds the set and the part: <code>SKM_BodyA_Druid_01_Cape_a</code>.</li>
+        <li><strong>Material slots</strong> on a mesh are named after the material without its letter: <code>MI_BodyB_Eyebrows_01_a</code> sits in the slot <code>M_BodyB_Eyebrows_01</code>.</li>
+      </ul>
+      <div class="cols">
+        <div class="tw"><table><caption>Type prefixes</caption><tbody><tr><td><code>SKM_</code></td><td>Skeletal Mesh</td></tr><tr><td><code>SK_</code></td><td>Skeleton</td></tr><tr><td><code>PA_</code></td><td>Physics Asset</td></tr><tr><td><code>ABP_</code></td><td>Animation Blueprint</td></tr><tr><td><code>M_</code></td><td>Material</td></tr><tr><td><code>MI_</code></td><td>Material Instance</td></tr><tr><td><code>T_</code></td><td>Texture</td></tr><tr><td><code>BP_</code></td><td>Blueprint</td></tr><tr><td><code>A_</code></td><td>Animation</td></tr><tr><td><code>BS_</code></td><td>Blend Space</td></tr><tr><td><code>L_</code></td><td>Level</td></tr><tr><td><code>IA_</code>, <code>IMC_</code></td><td>Input</td></tr></tbody></table></div>
+        <div class="tw"><table><caption>Texture maps</caption><tbody><tr><td><code>_BC</code></td><td>Base color</td></tr><tr><td><code>_N</code></td><td>Normal</td></tr><tr><td><code>_M_R_AO</code></td><td>Metallic, roughness and ambient occlusion in one texture</td></tr><tr><td><code>_Grayscale</code></td><td>Grey base for recolouring</td></tr><tr><td><code>_ID_01</code></td><td>ID mask, always numbered</td></tr><tr><td><code>_Mask</code></td><td>Makeup and tattoo mask</td></tr></tbody></table></div>
+      </div>
+      <div class="tw"><table class="ba"><caption>Before and after, by example</caption><thead><tr><th>v1.x</th><th>v2.0</th><th>What changed</th></tr></thead><tbody><tr><td><code>SKM_HairstyleA_35</code></td><td><code>SKM_BodyA_Hairstyle_35</code></td><td>Body is its own word</td></tr><tr><td><code>T_BeardA_13_N</code></td><td><code>T_BodyA_Beard_13_N</code></td><td>Same for textures</td></tr><tr><td><code>…_Normal</code>, <code>…_Roughness</code></td><td><code>…_N</code>, <code>…_M_R_AO</code></td><td>Maps named by letters</td></tr><tr><td><code>…_ID</code></td><td><code>…_ID_01</code></td><td>ID masks always numbered</td></tr><tr><td><code>BodyA_Idle_Retargeted</code></td><td><code>A_BodyA_Idle</code></td><td>Animations get the <code>A_</code> prefix</td></tr><tr><td><code>BP_BodyA_ThirdPersonCharacter</code></td><td><code>BP_BodyA_StylizedCharacters_ThirdPerson</code></td><td>Demo assets carry the set name</td></tr><tr><td><code>Preview_Level</code></td><td><code>L_StylizedCharacters_Preview</code></td><td>Levels get the <code>L_</code> prefix</td></tr><tr><td><code>hair_02_r</code></td><td><code>hairstyle_01_02_1_r</code></td><td>Hair bones: hairstyle, strand, link, side</td></tr></tbody></table></div>
     </section>
 
     <section id="changelog">
