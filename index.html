@@ -161,7 +161,7 @@ section { scroll-margin-top: 20px; }
   <aside class="rail">
     <nav class="card toc" aria-label="On this page">
       <h3>On this page</h3>
-      <a href="#upgrading">Upgrading from v1.x</a>
+      <a href="#upgrading">Upgrading from v1.0</a>
       <a href="#structure">New folder structure</a>
       <a href="#naming">New naming</a>
       <a href="#changelog">Changelog</a>
@@ -188,14 +188,14 @@ section { scroll-margin-top: 20px; }
 
   <div class="main">
     <section id="upgrading">
-      <h2>Upgrading from v1.x</h2>
+      <h2>Upgrading from v1.0</h2>
       <div class="note">
-        <p><strong>Asset paths change in v2.0.</strong> It does not replace v1.x in place: adding it to a project that already uses v1.x creates a second copy, and your existing references keep pointing to the old assets.</p>
+        <p><strong>Asset paths change in v2.0.</strong> It does not replace v1.0 in place: adding it to a project that already uses v1.0 creates a second copy, and your existing references keep pointing to the old assets.</p>
         <ol class="steps">
           <li>Back up your project, or add v2.0 to a new project first.</li>
           <li>Add v2.0 from Fab. It installs under one root folder, <code>Content/MayjenStudio</code>.</li>
           <li>Point your Blueprints and characters to the new assets.</li>
-          <li>Optional: delete the old v1.x set folders once nothing references them, so you don't keep two copies of each set.</li>
+          <li>Optional: delete the old v1.0 set folders once nothing references them, so you don't keep two copies of each set.</li>
         </ol>
       </div>
     </section>
@@ -235,7 +235,7 @@ section { scroll-margin-top: 20px; }
         <div class="tw"><table><caption>Type prefixes</caption><tbody><tr><td><code>SKM_</code></td><td>Skeletal Mesh</td></tr><tr><td><code>SK_</code></td><td>Skeleton</td></tr><tr><td><code>PA_</code></td><td>Physics Asset</td></tr><tr><td><code>ABP_</code></td><td>Animation Blueprint</td></tr><tr><td><code>M_</code></td><td>Material</td></tr><tr><td><code>MI_</code></td><td>Material Instance</td></tr><tr><td><code>T_</code></td><td>Texture</td></tr><tr><td><code>BP_</code></td><td>Blueprint</td></tr><tr><td><code>A_</code></td><td>Animation</td></tr><tr><td><code>BS_</code></td><td>Blend Space</td></tr><tr><td><code>L_</code></td><td>Level</td></tr><tr><td><code>IA_</code>, <code>IMC_</code></td><td>Input</td></tr></tbody></table></div>
         <div class="tw"><table><caption>Texture maps</caption><tbody><tr><td><code>_BC</code></td><td>Base color</td></tr><tr><td><code>_N</code></td><td>Normal</td></tr><tr><td><code>_M_R_AO</code></td><td>Metallic, roughness and ambient occlusion in one texture</td></tr><tr><td><code>_M_R_AO_O</code></td><td>The same with opacity as the fourth channel</td></tr><tr><td><code>_Grayscale</code></td><td>Grey base for recolouring</td></tr><tr><td><code>_ID_01</code></td><td>ID mask, always numbered</td></tr><tr><td><code>_Mask</code></td><td>Mask: makeup, tattoos and Extra textures</td></tr></tbody></table></div>
       </div>
-      <div class="tw"><table class="ba"><caption>Before and after, by example</caption><thead><tr><th>v1.x</th><th>v2.0</th><th>What changed</th></tr></thead><tbody><tr><td><code>SKM_HairstyleA_35</code></td><td><code>SKM_BodyA_Hairstyle_35</code></td><td>Body is its own word</td></tr><tr><td><code>T_BeardA_13_N</code></td><td><code>T_BodyA_Beard_13_N</code></td><td>Same for textures</td></tr><tr><td><code>…_ID</code></td><td><code>…_ID_01</code></td><td>ID masks always numbered</td></tr><tr><td><code>BodyA_Idle_Retargeted</code></td><td><code>A_BodyA_Idle</code></td><td>Animations get the <code>A_</code> prefix</td></tr><tr><td><code>BP_BodyA_ThirdPersonCharacter</code></td><td><code>BP_BodyA_StylizedCharacters_ThirdPerson</code></td><td>Demo assets carry the set name</td></tr><tr><td><code>Preview_Level</code></td><td><code>L_StylizedCharacters_Preview</code></td><td>Levels get the <code>L_</code> prefix</td></tr><tr><td><code>hair_02_r</code></td><td><code>hairstyle_01_02_1_r</code></td><td>Hair bones: hairstyle, strand, link, side</td></tr></tbody></table></div>
+      <div class="tw"><table class="ba"><caption>Before and after, by example</caption><thead><tr><th>v1.0</th><th>v2.0</th><th>What changed</th></tr></thead><tbody><tr><td><code>SKM_HairstyleA_35</code></td><td><code>SKM_BodyA_Hairstyle_35</code></td><td>Body is its own word</td></tr><tr><td><code>T_BeardA_13_N</code></td><td><code>T_BodyA_Beard_13_N</code></td><td>Same for textures</td></tr><tr><td><code>…_ID</code></td><td><code>…_ID_01</code></td><td>ID masks always numbered</td></tr><tr><td><code>BodyA_Idle_Retargeted</code></td><td><code>A_BodyA_Idle</code></td><td>Animations get the <code>A_</code> prefix</td></tr><tr><td><code>BP_BodyA_ThirdPersonCharacter</code></td><td><code>BP_BodyA_StylizedCharacters_ThirdPerson</code></td><td>Demo assets carry the set name</td></tr><tr><td><code>Preview_Level</code></td><td><code>L_StylizedCharacters_Preview</code></td><td>Levels get the <code>L_</code> prefix</td></tr><tr><td><code>hair_02_r</code></td><td><code>hairstyle_01_02_1_r</code></td><td>Hair bones: hairstyle, strand, link, side</td></tr></tbody></table></div>
     </section>
 
     <section id="changelog">
