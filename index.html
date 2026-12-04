@@ -146,6 +146,10 @@ section { scroll-margin-top: 20px; }
 .shot img { display: block; width: 100%; height: auto; }
 .shot em { position: absolute; left: 8px; top: 8px; font: 600 0.72rem var(--font-body); font-style: normal; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: #171a2b; color: #fff; }
 .shot em.ok { background: #1c7a4c; }
+.fbar { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
+.pick { display: inline-flex; align-items: center; gap: 8px; font-size: 0.875rem; color: var(--muted); }
+.pick select { font: 500 0.875rem var(--font-body); padding: 6px 30px 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; max-width: 100%; }
+.pick select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 [hidden] { display: none !important; }
 </style>
 </head>
@@ -240,12 +244,18 @@ section { scroll-margin-top: 20px; }
 
     <section id="changelog">
       <h2>Changelog</h2>
-      <div class="filters" role="group" aria-label="Filter by type">
-        <button type="button" id="f-all" data-f="all" aria-pressed="true">All</button>
-        <button type="button" id="f-added" data-f="added" aria-pressed="false">Added</button>
-        <button type="button" id="f-changed" data-f="changed" aria-pressed="false">Changed</button>
-        <button type="button" id="f-fixed" data-f="fixed" aria-pressed="false">Fixed</button>
+      <div class="fbar">
+        <label class="pick" for="f-set"><span>Set</span>
+          <select id="f-set"><option value="all">All sets</option></select>
+        </label>
+        <div class="filters" role="group" aria-label="Filter by type">
+          <button type="button" id="f-all" data-f="all" aria-pressed="true">All</button>
+          <button type="button" id="f-added" data-f="added" aria-pressed="false">Added</button>
+          <button type="button" id="f-changed" data-f="changed" aria-pressed="false">Changed</button>
+          <button type="button" id="f-fixed" data-f="fixed" aria-pressed="false">Fixed</button>
+        </div>
       </div>
+      <p class="small" id="f-empty" hidden>No changes match this filter yet.</p>
 
       <div class="set">
         <div class="set-head"><h3>Stylized Characters</h3><span class="small">10 changes</span></div>
@@ -307,13 +317,27 @@ section { scroll-margin-top: 20px; }
 <script>
 (function () {
   var buttons = document.querySelectorAll('.filters button[data-f]');
-  function apply(f) {
-    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.f === f)); });
-    document.querySelectorAll('.entries li').forEach(function (li) { li.hidden = f !== 'all' && li.dataset.t !== f; });
-    document.querySelectorAll('.day').forEach(function (d) { d.hidden = !d.querySelector('.entries li:not([hidden])'); });
-    document.querySelectorAll('.set').forEach(function (s) { s.hidden = !s.querySelector('.day:not([hidden])'); });
+  var pick = document.getElementById('f-set'), empty = document.getElementById('f-empty');
+  var sets = Array.prototype.slice.call(document.querySelectorAll('#changelog .set'));
+  var type = 'all';
+  sets.forEach(function (s) {
+    var name = s.querySelector('.set-head h3').textContent; s.dataset.set = name;
+    if (name === 'All sets') return;
+    var o = document.createElement('option'); o.value = name; o.textContent = name + ' (' + s.querySelectorAll('.entries li').length + ')'; pick.appendChild(o);
+  });
+  function apply() {
+    var set = pick.value, shown = 0;
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.f === type)); });
+    sets.forEach(function (s) {
+      var setOk = set === 'all' || s.dataset.set === set || s.dataset.set === 'All sets';
+      s.querySelectorAll('.entries li').forEach(function (li) { li.hidden = !setOk || (type !== 'all' && li.dataset.t !== type); if (!li.hidden) shown++; });
+      s.querySelectorAll('.day').forEach(function (d) { d.hidden = !d.querySelector('.entries li:not([hidden])'); });
+      s.hidden = !s.querySelector('.day:not([hidden])');
+    });
+    empty.hidden = shown > 0;
   }
-  buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.f); }); });
+  buttons.forEach(function (b) { b.addEventListener('click', function () { type = b.dataset.f; apply(); }); });
+  pick.addEventListener('change', apply);
 })();
 </script>
 <script>
