@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayjen Studio Patch Notes v2.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one reading column; a sticky set progress rail on wide screens; changelog as a dated timeline per set. */
+:root {
+  --bg: #f4f5f8;
+  --surface: #ffffff;
+  --ink: #171a2b;
+  --muted: #5b6078;
+  --line: #dcdfe9;
+  --accent: #5a3fd6;
+  --accent-soft: #ece8fc;
+  --added: #1c7a4c;   --added-bg: #e2f4ea;
+  --changed: #1f5fb8; --changed-bg: #e3edfb;
+  --fixed: #a35a00;   --fixed-bg: #fbefd9;
+  --code-bg: #eef0f6;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #12131c; --surface: #1b1d2a; --ink: #eceef8; --muted: #a2a7c0; --line: #2e3145;
+    --accent: #a995ff; --accent-soft: #2a2548;
+    --added: #6fd6a0; --added-bg: #173326;
+    --changed: #86b6ff; --changed-bg: #1a2b47;
+    --fixed: #f2b866; --fixed-bg: #3a2a10;
+    --code-bg: #242739;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #12131c; --surface: #1b1d2a; --ink: #eceef8; --muted: #a2a7c0; --line: #2e3145;
+  --accent: #a995ff; --accent-soft: #2a2548;
+  --added: #6fd6a0; --added-bg: #173326;
+  --changed: #86b6ff; --changed-bg: #1a2b47;
+  --fixed: #f2b866; --fixed-bg: #3a2a10;
+  --code-bg: #242739;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font-body); }
+.page { max-width: 1040px; margin: 0 auto; padding: 40px 20px 80px; display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .page { grid-template-columns: minmax(0, 1fr) 260px; column-gap: 48px; } .rail { grid-column: 2; grid-row: 2 / span 4; position: sticky; top: 24px; align-self: start; } .main { grid-column: 1; } header { grid-column: 1 / -1; } }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; font-weight: 700; }
+h3 { font-size: 1.1rem; font-weight: 500; }
+p { margin: 0; max-width: 65ch; }
+code { font: 0.875em var(--font-mono); background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+header { display: grid; gap: 14px; }
+.status { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; color: var(--muted); font-size: 0.9rem; }
+.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; background: var(--accent-soft); color: var(--accent); }
+.lead { font-size: 1.1rem; color: var(--ink); }
+.main { display: grid; gap: 48px; min-width: 0; }
+section { display: grid; gap: 16px; min-width: 0; }
+.note { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 18px 20px; display: grid; gap: 12px; }
+ol.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 65ch; }
+.tree { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; overflow-x: auto; font: 0.875rem/1.7 var(--font-mono); margin: 0; }
+.tree .d { color: var(--accent); font-weight: 500; }
+.tree .c { color: var(--muted); }
+ul.plain { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; max-width: 65ch; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters button { font: 500 0.875rem var(--font-body); padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.filters button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.set { display: grid; gap: 4px; }
+.set-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+.day { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.day time { font: 500 0.85rem var(--font-mono); color: var(--muted); padding-top: 3px; font-variant-numeric: tabular-nums; }
+.entries { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.entries li { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 12px; align-items: start; }
+.tag { font: 600 0.72rem var(--font-body); letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 0; border-radius: 4px; text-align: center; margin-top: 2px; }
+.tag.added { color: var(--added); background: var(--added-bg); }
+.tag.changed { color: var(--changed); background: var(--changed-bg); }
+.tag.fixed { color: var(--fixed); background: var(--fixed-bg); }
+@media (max-width: 520px) { .day { grid-template-columns: minmax(0, 1fr); } }
+.rail { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: grid; gap: 12px; }
+.bar { height: 8px; border-radius: 999px; background: var(--code-bg); overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.sets { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 0.9rem; }
+.sets li { display: flex; justify-content: space-between; gap: 10px; }
+.sets .done { color: var(--added); font-weight: 600; }
+.sets .todo { color: var(--muted); }
+.small { font-size: 0.85rem; color: var(--muted); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="status"><span class="pill">In progress</span><span>Not released yet</span><span>Updated 4 December 2026</span><span>Unreal Engine 5.4+</span></div>
+    <h1>Mayjen Studio Patch Notes v2.0</h1>
+    <p class="lead">v2.0 is a full cleanup of every Mayjen Studio character set on Fab: one shared folder structure, consistent naming, bug fixes and new texture maps. Entries are added as each change is completed.</p>
+  </header>
+
+  <aside class="rail" aria-label="Progress by set">
+    <h3>Sets updated</h3>
+    <div class="bar" role="img" aria-label="1 of 21 sets updated"><span style="width:4.8%"></span></div>
+    <p class="small">1 of 21 sets is on the new structure.</p>
+    <ul class="sets">
+      <li><span>Stylized Characters</span><span class="done">Done</span></li>
+      <li><span>Customization Pack 01</span><span class="todo">Next</span></li>
+      <li><span>Customization Pack 02 (Elves)</span><span class="todo">Next</span></li>
+      <li><span>Casual Sets 01–09</span><span class="todo">Next</span></li>
+      <li><span>Adventurer's Kit</span><span class="todo">Next</span></li>
+      <li><span>Warrior Sets 01–02</span><span class="todo">Next</span></li>
+      <li><span>Mage Sets 01–02</span><span class="todo">Next</span></li>
+      <li><span>Rogue Set 01</span><span class="todo">Next</span></li>
+      <li><span>Monk Set 01</span><span class="todo">Next</span></li>
+      <li><span>Druid Set 01</span><span class="todo">Next</span></li>
+      <li><span>Accessories Pack 01</span><span class="todo">Next</span></li>
+    </ul>
+  </aside>
+
+  <div class="main">
+    <section id="upgrading">
+      <h2>Upgrading from v1.x</h2>
+      <div class="note">
+        <p><strong>Asset paths change in v2.0.</strong> It does not replace v1.x in place: adding it to a project that already uses v1.x creates a second copy, and your existing references keep pointing to the old assets.</p>
+        <ol class="steps">
+          <li>Back up your project, or add v2.0 to a new project first.</li>
+          <li>Add v2.0 from Fab. It installs under one root folder, <code>Content/MayjenStudio</code>.</li>
+          <li>Point your Blueprints and characters to the new assets.</li>
+          <li>Delete the old v1.x set folders once nothing references them.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="structure">
+      <h2>New folder structure</h2>
+      <p>Everything from Mayjen Studio sits in one folder: one folder per set, plus <code>Shared</code> for files that several sets use. Each set still works on its own.</p>
+<pre class="tree"><span class="d">Content/MayjenStudio/</span>
+  <span class="d">StylizedCharacters/</span>          <span class="c">one folder per set</span>
+    Body/BodyA, Body/BodyB
+    Heads/Head_01
+    Eyes/Eyes_01
+    Hairstyles/Hairstyle_01, Hairstyle_02
+    Beards/Beard_01
+    Mustaches/Mustache_01
+    Eyebrows/Eyebrows_01
+    Makeup
+  <span class="d">Shared/</span>                      <span class="c">used by several sets</span>
+    Input
+    Textures
+    Demo/Levels, Demo/Characters, Demo/Animations</pre>
+      <ul class="plain">
+        <li>Every element has its own folder with its meshes and the subfolders <code>Materials</code>, <code>Textures</code> and <code>Rigs</code>.</li>
+        <li>Sets with clothing keep it in <code>Outfit/BodyA</code> and <code>Outfit/BodyB</code>; weapons, tools and items are in <code>Weapons</code>, <code>Tools</code> and <code>Items</code>.</li>
+        <li>The body is a separate word in every name: <code>SKM_BodyA_Hairstyle_01</code>, <code>T_BodyA_Beard_01_N</code>. A name without it means the asset is shared by both bodies, like <code>T_Hairstyle_01_N</code>.</li>
+        <li>The demo level of a set is <code>Shared/Demo/Levels/L_&lt;SetName&gt;_Preview</code>, for example <code>L_StylizedCharacters_Preview</code>.</li>
+      </ul>
+    </section>
+
+    <section id="changelog">
+      <h2>Changelog</h2>
+      <div class="filters" role="group" aria-label="Filter by type">
+        <button type="button" id="f-all" data-f="all" aria-pressed="true">All</button>
+        <button type="button" id="f-added" data-f="added" aria-pressed="false">Added</button>
+        <button type="button" id="f-changed" data-f="changed" aria-pressed="false">Changed</button>
+        <button type="button" id="f-fixed" data-f="fixed" aria-pressed="false">Fixed</button>
+      </div>
+
+      <div class="set">
+        <div class="set-head"><h3>Stylized Characters</h3><span class="small">10 changes</span></div>
+
+        <div class="day"><time datetime="2026-12-04">4 Dec 2026</time>
+          <ul class="entries">
+            <li data-t="fixed"><span class="tag fixed">Fixed</span><span>Light and dark shading blotches on hair, head, body, modular body parts, mustache, beard and eyebrows.</span></li>
+            <li data-t="changed"><span class="tag changed">Changed</span><span>New location: <code>Content/MayjenStudio/StylizedCharacters</code>. Input and demo files shared between sets are in <code>Content/MayjenStudio/Shared</code>.</span></li>
+            <li data-t="changed"><span class="tag changed">Changed</span><span>Demo level, characters and animations renamed: <code>L_StylizedCharacters_Preview</code>, <code>BP_BodyA_StylizedCharacters_ThirdPerson</code>, <code>A_BodyA_Idle</code>.</span></li>
+          </ul>
+        </div>
+
+        <div class="day"><time datetime="2026-11-30">30 Nov 2026</time>
+          <ul class="entries">
+            <li data-t="changed"><span class="tag changed">Changed</span><span>Hairstyle 01 and 02 have simpler skeletons (4 and 9 hair bones) with new bone names, like <code>hairstyle_01_02_1</code>.</span></li>
+          </ul>
+        </div>
+
+        <div class="day"><time datetime="2026-11-28">28 Nov 2026</time>
+          <ul class="entries">
+            <li data-t="added"><span class="tag added">Added</span><span>Body textures and materials without underwear: <code>MI_BodyA_NoUnderwear_a/b/c</code>, <code>MI_BodyB_NoUnderwear_a/b/c</code>.</span></li>
+            <li data-t="added"><span class="tag added">Added</span><span><code>Lipstick roughness</code> parameter in the head material: lower values make the lips glossier.</span></li>
+            <li data-t="changed"><span class="tag changed">Changed</span><span>Head, body, eye and hair materials use the same parameter names.</span></li>
+            <li data-t="changed"><span class="tag changed">Changed</span><span>Demo characters use Enhanced Input.</span></li>
+          </ul>
+        </div>
+
+        <div class="day"><time datetime="2026-11-27">27 Nov 2026</time>
+          <ul class="entries">
+            <li data-t="changed"><span class="tag changed">Changed</span><span>Assets, folders and material slots renamed to one scheme: <code>SKM_BodyA_Hairstyle_01</code> in <code>Hairstyles/Hairstyle_01</code>.</span></li>
+            <li data-t="changed"><span class="tag changed">Changed</span><span>Grayscale maps of hair, beard, mustache and eyebrows brought to one brightness level. The look is unchanged.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="set">
+        <div class="set-head"><h3>All sets</h3><span class="small">1 change</span></div>
+        <div class="day"><time datetime="2026-11-25">25 Nov 2026</time>
+          <ul class="entries">
+            <li data-t="changed"><span class="tag changed">Changed</span><span>All sets moved into a single source project, so shared structure and fixes apply to every set at once.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+(function () {
+  var buttons = document.querySelectorAll('.filters button');
+  function apply(f) {
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.f === f)); });
+    document.querySelectorAll('.entries li').forEach(function (li) { li.hidden = f !== 'all' && li.dataset.t !== f; });
+    document.querySelectorAll('.day').forEach(function (d) { d.hidden = !d.querySelector('.entries li:not([hidden])'); });
+    document.querySelectorAll('.set').forEach(function (s) { s.hidden = !s.querySelector('.day:not([hidden])'); });
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.f); }); });
+})();
+</script>
+</body>
+</html>
