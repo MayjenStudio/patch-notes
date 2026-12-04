@@ -131,6 +131,11 @@ ul.plain { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; max-width: 6
 .ba td:nth-child(2) code { background: var(--added-bg); color: var(--added); }
 .ba td:nth-child(3) { color: var(--muted); }
 .entries .sn { display: block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.03em; color: var(--accent); }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; max-width: 560px; }
+.shot { position: relative; display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+.shot img { display: block; width: 100%; height: auto; }
+.shot em { position: absolute; left: 8px; top: 8px; font: 600 0.72rem var(--font-body); font-style: normal; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: #171a2b; color: #fff; }
+.shot em.ok { background: #1c7a4c; }
 [hidden] { display: none !important; }
 </style>
 </head>
@@ -228,7 +233,11 @@ ul.plain { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; max-width: 6
 
         <div class="day"><time datetime="2026-12-04">4 Dec 2026</time>
           <ul class="entries">
-            <li data-t="fixed"><span class="tag fixed">Fixed</span><span><span class="sn">Stylized Characters</span>Light and dark shading blotches on hair, head, body, modular body parts, mustache, beard and eyebrows.</span></li>
+            <li data-t="fixed"><span class="tag fixed">Fixed</span><span><span class="sn">Stylized Characters</span>Light and dark shading blotches on hair, head, body, modular body parts, mustache, beard and eyebrows.
+              <span class="shots">
+                <span class="shot"><img src="img/shading-before.jpg" width="460" height="640" loading="lazy" alt="Hairstyle 02 before the fix: dark blotches on the front hair strand"><em>Before</em></span>
+                <span class="shot"><img src="img/shading-after.jpg" width="460" height="640" loading="lazy" alt="Hairstyle 02 after the fix: the hair strand is shaded evenly"><em class="ok">After</em></span>
+              </span></span></li>
             <li data-t="changed"><span class="tag changed">Changed</span><span><span class="sn">Stylized Characters</span>New location: <code>Content/MayjenStudio/StylizedCharacters</code>. Input and demo files shared between sets are in <code>Content/MayjenStudio/Shared</code>.</span></li>
             <li data-t="changed"><span class="tag changed">Changed</span><span><span class="sn">Stylized Characters</span>Demo level, characters and animations renamed: <code>L_StylizedCharacters_Preview</code>, <code>BP_BodyA_StylizedCharacters_ThirdPerson</code>, <code>A_BodyA_Idle</code>.</span></li>
           </ul>
