@@ -145,6 +145,7 @@ section { scroll-margin-top: 20px; }
 .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; max-width: 560px; }
 .shot { position: relative; display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
 .shot img { display: block; width: 100%; height: auto; }
+.shots.thumbs { grid-template-columns: repeat(2, 107px); }
 .shot em { position: absolute; left: 8px; top: 8px; font: 600 0.72rem var(--font-body); font-style: normal; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: #171a2b; color: #fff; }
 .shot em.ok { background: #1c7a4c; }
 .fbar { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
@@ -158,7 +159,7 @@ section { scroll-margin-top: 20px; }
 <body>
 <div class="page">
   <header>
-    <div class="status"><span class="pill">In progress</span><span>Not released yet</span><span>Updated 4 December 2026</span><span>Unreal Engine 5.4+</span></div>
+    <div class="status"><span class="pill">In progress</span><span>Not released yet</span><span>Updated 5 December 2026</span><span>Unreal Engine 5.4+</span></div>
     <h1>Mayjen Studio Patch Notes v2.0</h1>
     <p class="lead">v2.0 is a full cleanup of every Mayjen Studio character set on Fab: one shared folder structure, consistent naming, bug fixes and new texture maps. Entries are added as each change is completed.</p>
     <p class="lead"><strong>v2.0 will be released once all 21 sets are patched.</strong> Until then the versions on Fab stay as they are.</p>
@@ -238,7 +239,7 @@ section { scroll-margin-top: 20px; }
         <li><strong>Material slots</strong> on a mesh are named after the material without its letter: <code>MI_BodyB_Eyebrows_01_a</code> sits in the slot <code>M_BodyB_Eyebrows_01</code>.</li>
       </ul>
       <div class="cols">
-        <div class="tw"><table><caption>Type prefixes</caption><tbody><tr><td><code>SKM_</code></td><td>Skeletal Mesh</td></tr><tr><td><code>SK_</code></td><td>Skeleton</td></tr><tr><td><code>PA_</code></td><td>Physics Asset</td></tr><tr><td><code>ABP_</code></td><td>Animation Blueprint</td></tr><tr><td><code>M_</code></td><td>Material</td></tr><tr><td><code>MI_</code></td><td>Material Instance</td></tr><tr><td><code>T_</code></td><td>Texture</td></tr><tr><td><code>BP_</code></td><td>Blueprint</td></tr><tr><td><code>A_</code></td><td>Animation</td></tr><tr><td><code>BS_</code></td><td>Blend Space</td></tr><tr><td><code>L_</code></td><td>Level</td></tr><tr><td><code>IA_</code>, <code>IMC_</code></td><td>Input</td></tr></tbody></table></div>
+        <div class="tw"><table><caption>Type prefixes</caption><tbody><tr><td><code>SKM_</code></td><td>Skeletal Mesh</td></tr><tr><td><code>SK_</code></td><td>Skeleton</td></tr><tr><td><code>PA_</code></td><td>Physics Asset</td></tr><tr><td><code>ABP_</code></td><td>Animation Blueprint</td></tr><tr><td><code>CR_</code></td><td>Control Rig</td></tr><tr><td><code>M_</code></td><td>Material</td></tr><tr><td><code>MI_</code></td><td>Material Instance</td></tr><tr><td><code>T_</code></td><td>Texture</td></tr><tr><td><code>BP_</code></td><td>Blueprint</td></tr><tr><td><code>A_</code></td><td>Animation</td></tr><tr><td><code>BS_</code></td><td>Blend Space</td></tr><tr><td><code>L_</code></td><td>Level</td></tr><tr><td><code>IA_</code>, <code>IMC_</code></td><td>Input</td></tr></tbody></table></div>
         <div class="tw"><table><caption>Texture maps</caption><tbody><tr><td><code>_BC</code></td><td>Base color</td></tr><tr><td><code>_N</code></td><td>Normal</td></tr><tr><td><code>_M_R_AO</code></td><td>Metallic, roughness and ambient occlusion in one texture</td></tr><tr><td><code>_M_R_AO_O</code></td><td>The same with opacity as the fourth channel</td></tr><tr><td><code>_Grayscale</code></td><td>Grey base for recolouring</td></tr><tr><td><code>_ID_01</code></td><td>ID mask, always numbered</td></tr><tr><td><code>_Mask</code></td><td>Mask: makeup, tattoos and Extra textures</td></tr></tbody></table></div>
       </div>
       <div class="tw"><table class="ba"><caption>Before and after, by example</caption><thead><tr><th>v1.0</th><th>v2.0</th><th>What changed</th></tr></thead><tbody><tr><td><code>SKM_HairstyleA_35</code></td><td><code>SKM_BodyA_Hairstyle_35</code></td><td>Body is its own word</td></tr><tr><td><code>T_BeardA_13_N</code></td><td><code>T_BodyA_Beard_13_N</code></td><td>Same for textures</td></tr><tr><td><code>…_ID</code></td><td><code>…_ID_01</code></td><td>ID masks always numbered</td></tr><tr><td><code>BodyA_Idle_Retargeted</code></td><td><code>A_BodyA_Idle</code></td><td>Animations get the <code>A_</code> prefix</td></tr><tr><td><code>BP_BodyA_ThirdPersonCharacter</code></td><td><code>BP_BodyA_StylizedCharacters_ThirdPerson</code></td><td>Demo assets carry the set name</td></tr><tr><td><code>Preview_Level</code></td><td><code>L_StylizedCharacters_Preview</code></td><td>Levels get the <code>L_</code> prefix</td></tr><tr><td><code>hair_02_r</code></td><td><code>hairstyle_01_02_1_r</code></td><td>Hair bones: hairstyle, strand, link, side</td></tr></tbody></table></div>
@@ -260,7 +261,17 @@ section { scroll-margin-top: 20px; }
       <p class="small" id="f-empty" hidden>No changes match this filter yet.</p>
 
       <div class="set">
-        <div class="set-head"><h3>Stylized Characters</h3><span class="small">10 changes</span></div>
+        <div class="set-head"><h3>Stylized Characters</h3><span class="small">11 changes</span></div>
+
+        <div class="day"><time datetime="2026-12-05">5 Dec 2026</time>
+          <ul class="entries">
+            <li data-t="added"><span class="tag added">Added</span><span><span class="sn">Stylized Characters</span>Control Rigs for both bodies: <code>CR_BodyA</code> in <code>Body/BodyA</code> and <code>CR_BodyB</code> in <code>Body/BodyB</code>. Animate the characters in Sequencer with FK and IK controls for the spine, neck, arms and legs, and FK controls for the fingers.
+              <span class="shots thumbs">
+                <span class="shot"><img src="img/control-rig-bodya.png" width="107" height="178" loading="lazy" alt="CR_BodyA in the Content Browser: the BodyA character with its rig controls"></span>
+                <span class="shot"><img src="img/control-rig-bodyb.png" width="108" height="178" loading="lazy" alt="CR_BodyB in the Content Browser: the BodyB character with its rig controls"></span>
+              </span></span></li>
+          </ul>
+        </div>
 
         <div class="day"><time datetime="2026-12-04">4 Dec 2026</time>
           <ul class="entries">
@@ -355,7 +366,7 @@ section { scroll-margin-top: 20px; }
   }
   var tree = D('Content/MayjenStudio', [
     D('StylizedCharacters', [
-      D('Body', [body('A', ['ABP_BodyA_PostProcess', 'ABP_BodyA_Hair_PhysicsPostProcess']), body('B', ['ABP_BodyB_Hair_PhysicsPostProcess'])]),
+      D('Body', [body('A', ['ABP_BodyA_PostProcess', 'CR_BodyA']), body('B', ['CR_BodyB'])]),
       D('Heads', [D('Head_01', ['SKM_BodyA_Head_01', 'SKM_BodyB_Head_01',
         D('Materials', ['M_Head_Base'].concat(x('MI_BodyA_Head_01_', abc), x('MI_BodyB_Head_01_', abc))),
         D('Textures', x('T_BodyA_Head_01_', mapsId).concat(x('T_BodyB_Head_01_', mapsId)))])]),
@@ -374,6 +385,7 @@ section { scroll-margin-top: 20px; }
       D('Makeup', ['T_BodyA_Head_Blush_01_Mask', 'T_BodyA_Head_Lipstick_01', 'T_BodyB_Head_Blush_01_Mask', 'T_BodyB_Head_Eyeliner_01_Mask', 'T_BodyB_Head_Eyeshadow_01_Mask', 'T_BodyB_Head_Lipstick_01_Mask', 'T_BodyB_Head_01_Eyelashes_01_Mask', 'T_Head_Eyelashes_01_Mask'])
     ], 'one folder per set', true),
     D('Shared', [
+      D('Body', ['SKM_BodyA_Empty', 'SK_BodyA_Empty', 'SKM_BodyB_Empty', 'SK_BodyB_Empty', 'ABP_BodyA_Hair_PhysicsPostProcess', 'ABP_BodyB_Hair_PhysicsPostProcess']),
       D('Input', ['IMC_Default', D('Actions', ['IA_Jump', 'IA_Look', 'IA_Move'])]),
       D('Textures', ['T_Empty_Mask']),
       D('Demo', [
@@ -384,7 +396,7 @@ section { scroll-margin-top: 20px; }
       ])
     ], 'used by several sets', true)
   ], null, true);
-  var kinds = [['SKM_', 'mesh', 'Skeletal Mesh'], ['SK_', 'rig', 'Skeleton'], ['PA_', 'rig', 'Physics Asset'], ['ABP_', 'rig', 'Anim Blueprint'], ['MI_', 'mat', 'Material Instance'], ['M_', 'mat', 'Material'], ['T_', 'tex', 'Texture'], ['BP_', 'other', 'Blueprint'], ['BS_', 'other', 'Blend Space'], ['L_', 'other', 'Level'], ['A_', 'other', 'Animation'], ['IA_', 'other', 'Input Action'], ['IMC_', 'other', 'Input Mapping']];
+  var kinds = [['SKM_', 'mesh', 'Skeletal Mesh'], ['SK_', 'rig', 'Skeleton'], ['PA_', 'rig', 'Physics Asset'], ['ABP_', 'rig', 'Anim Blueprint'], ['CR_', 'rig', 'Control Rig'], ['MI_', 'mat', 'Material Instance'], ['M_', 'mat', 'Material'], ['T_', 'tex', 'Texture'], ['BP_', 'other', 'Blueprint'], ['BS_', 'other', 'Blend Space'], ['L_', 'other', 'Level'], ['A_', 'other', 'Animation'], ['IA_', 'other', 'Input Action'], ['IMC_', 'other', 'Input Mapping']];
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function total(n) { return n.kids.reduce(function (s, k) { return s + (typeof k === 'string' ? 1 : total(k)); }, 0); }
   function render(n, root) {
