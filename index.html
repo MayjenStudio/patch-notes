@@ -366,7 +366,7 @@ section { scroll-margin-top: 20px; }
   }
   var tree = D('Content/MayjenStudio', [
     D('StylizedCharacters', [
-      D('Body', [body('A', ['ABP_BodyA_PostProcess', 'CR_BodyA']), body('B', ['CR_BodyB'])]),
+      D('Body', [body('A', ['CR_BodyA']), body('B', ['CR_BodyB'])]),
       D('Heads', [D('Head_01', ['SKM_BodyA_Head_01', 'SKM_BodyB_Head_01',
         D('Materials', ['M_Head_Base'].concat(x('MI_BodyA_Head_01_', abc), x('MI_BodyB_Head_01_', abc))),
         D('Textures', x('T_BodyA_Head_01_', mapsId).concat(x('T_BodyB_Head_01_', mapsId)))])]),
@@ -385,7 +385,7 @@ section { scroll-margin-top: 20px; }
       D('Makeup', ['T_BodyA_Head_Blush_01_Mask', 'T_BodyA_Head_Lipstick_01', 'T_BodyB_Head_Blush_01_Mask', 'T_BodyB_Head_Eyeliner_01_Mask', 'T_BodyB_Head_Eyeshadow_01_Mask', 'T_BodyB_Head_Lipstick_01_Mask', 'T_BodyB_Head_01_Eyelashes_01_Mask', 'T_Head_Eyelashes_01_Mask'])
     ], 'one folder per set', true),
     D('Shared', [
-      D('Body', ['SKM_BodyA_Empty', 'SK_BodyA_Empty', 'SKM_BodyB_Empty', 'SK_BodyB_Empty', 'ABP_BodyA_Hair_PhysicsPostProcess', 'ABP_BodyB_Hair_PhysicsPostProcess']),
+      D('Body', ['SKM_BodyA_Empty', 'SK_BodyA_Empty', 'SKM_BodyB_Empty', 'SK_BodyB_Empty', 'ABP_BodyA_Hair_PhysicsPostProcess', 'ABP_BodyB_Hair_PhysicsPostProcess', 'ABP_BodyA_PostProcess']),
       D('Input', ['IMC_Default', D('Actions', ['IA_Jump', 'IA_Look', 'IA_Move'])]),
       D('Textures', ['T_Empty_Mask']),
       D('Demo', [
