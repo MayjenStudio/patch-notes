@@ -146,6 +146,7 @@ section { scroll-margin-top: 20px; }
 .shot { position: relative; display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
 .shot img { display: block; width: 100%; height: auto; }
 .shots.thumbs { grid-template-columns: repeat(2, 107px); }
+.shots.wide { grid-template-columns: minmax(0, 1fr); }
 .shot em { position: absolute; left: 8px; top: 8px; font: 600 0.72rem var(--font-body); font-style: normal; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: #171a2b; color: #fff; }
 .shot em.ok { background: #1c7a4c; }
 .fbar { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
@@ -159,7 +160,7 @@ section { scroll-margin-top: 20px; }
 <body>
 <div class="page">
   <header>
-    <div class="status"><span class="pill">In progress</span><span>Not released yet</span><span>Updated 5 December 2026</span><span>Unreal Engine 5.4+</span></div>
+    <div class="status"><span class="pill">In progress</span><span>Not released yet</span><span>Updated 11 December 2026</span><span>Unreal Engine 5.4+</span></div>
     <h1>Mayjen Studio Patch Notes v2.0</h1>
     <p class="lead">v2.0 is a full cleanup of every Mayjen Studio character set on Fab: one shared folder structure, consistent naming, bug fixes and new texture maps. Entries are added as each change is completed.</p>
     <p class="lead"><strong>v2.0 will be released once all 21 sets are patched.</strong> Until then the versions on Fab stay as they are.</p>
@@ -181,10 +182,20 @@ section { scroll-margin-top: 20px; }
       <li><span>Stylized Characters</span><span class="done">Done</span></li>
       <li><span>Customization Pack 01</span><span class="todo">Next</span></li>
       <li><span>Customization Pack 02 (Elves)</span><span class="todo">Next</span></li>
-      <li><span>Casual Sets 01–09</span><span class="todo">Next</span></li>
+      <li><span>Casual Set 01</span><span class="todo">Next</span></li>
+      <li><span>Casual Set 02</span><span class="todo">Next</span></li>
+      <li><span>Casual Set 03 (Blacksmith)</span><span class="todo">Next</span></li>
+      <li><span>Casual Set 04 (Elves)</span><span class="todo">Next</span></li>
+      <li><span>Casual Set 05 (Fisherman)</span><span class="todo">Next</span></li>
+      <li><span>Casual Set 06 (Noble)</span><span class="todo">Next</span></li>
+      <li><span>Casual Set 07</span><span class="todo">Next</span></li>
+      <li><span>Casual Set 08</span><span class="todo">Next</span></li>
+      <li><span>Casual Set 09 (Merchant)</span><span class="todo">Next</span></li>
       <li><span>Adventurer's Kit</span><span class="todo">Next</span></li>
-      <li><span>Warrior Sets 01–02</span><span class="todo">Next</span></li>
-      <li><span>Mage Sets 01–02</span><span class="todo">Next</span></li>
+      <li><span>Warrior Set 01</span><span class="todo">Next</span></li>
+      <li><span>Warrior Set 02</span><span class="todo">Next</span></li>
+      <li><span>Mage Set 01</span><span class="todo">Next</span></li>
+      <li><span>Mage Set 02</span><span class="todo">Next</span></li>
       <li><span>Rogue Set 01</span><span class="todo">Next</span></li>
       <li><span>Monk Set 01</span><span class="todo">Next</span></li>
       <li><span>Druid Set 01</span><span class="todo">Next</span></li>
@@ -261,7 +272,16 @@ section { scroll-margin-top: 20px; }
       <p class="small" id="f-empty" hidden>No changes match this filter yet.</p>
 
       <div class="set">
-        <div class="set-head"><h3>Stylized Characters</h3><span class="small">12 changes</span></div>
+        <div class="set-head"><h3>Stylized Characters</h3><span class="small">13 changes</span></div>
+
+        <div class="day"><time datetime="2026-12-11">11 Dec 2026</time>
+          <ul class="entries">
+            <li data-t="added"><span class="tag added">Added</span><span><span class="sn">Stylized Characters</span>Head 01 with blendshapes: <code>SKM_BodyA_Head_01_BS</code> and <code>SKM_BodyB_Head_01_BS</code> in <code>Heads/Head_01</code>. 52 ARKit-compatible shapes for facial animation.
+              <span class="shots wide">
+                <span class="shot"><img src="img/heads-blendshapes.jpg" width="1363" height="866" loading="lazy" alt="Head 01 of BodyA and BodyB with a surprised face made with the blendshapes"></span>
+              </span></span></li>
+          </ul>
+        </div>
 
         <div class="day"><time datetime="2026-12-06">6 Dec 2026</time>
           <ul class="entries">
@@ -377,7 +397,7 @@ section { scroll-margin-top: 20px; }
   var tree = D('Content/MayjenStudio', [
     D('StylizedCharacters', [
       D('Body', [body('A', ['CR_BodyA']), body('B', ['CR_BodyB'])]),
-      D('Heads', [D('Head_01', ['SKM_BodyA_Head_01', 'SKM_BodyB_Head_01',
+      D('Heads', [D('Head_01', ['SKM_BodyA_Head_01', 'SKM_BodyA_Head_01_BS', 'SKM_BodyB_Head_01', 'SKM_BodyB_Head_01_BS',
         D('Materials', ['M_Head_Base'].concat(x('MI_BodyA_Head_01_', abc), x('MI_BodyB_Head_01_', abc))),
         D('Textures', x('T_BodyA_Head_01_', mapsId).concat(x('T_BodyB_Head_01_', mapsId)))])]),
       D('Eyes', [D('Eyes_01', [D('Materials', ['M_Eyes_Base'].concat(x('MI_Eyes_01_', abc))),
