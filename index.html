@@ -229,7 +229,7 @@ section { scroll-margin-top: 20px; }
         <div class="filters"><button type="button" id="xp-open">Expand all</button><button type="button" id="xp-close">Collapse all</button></div>
       </div>
       <div class="xp" id="xp" aria-label="Folder tree, click a folder to open it"></div>
-      <p class="small">Click a folder to open it. The tree shows the real content of Stylized Characters.</p>
+      <p class="small">Click a folder to open it. The tree shows the real content of the sets patched so far.</p>
       <ul class="plain">
         <li>Every element has its own folder: meshes, skeletons and physics assets inside it, materials and textures in the subfolders <code>Materials</code> and <code>Textures</code>.</li>
         <li>Sets with clothing keep it in <code>Outfit/BodyA</code> and <code>Outfit/BodyB</code>; weapons, tools and items are in <code>Weapons</code>, <code>Tools</code> and <code>Items</code>.</li>
@@ -355,6 +355,20 @@ section { scroll-margin-top: 20px; }
       </div>
 
       <div class="set">
+        <div class="set-head"><h3>Adventurer's Kit</h3><span class="small">5 changes</span></div>
+
+        <div class="day"><time datetime="2026-12-14">14 Dec 2026</time>
+          <ul class="entries">
+            <li data-t="changed"><span class="tag changed">Changed</span><span><span class="sn">Adventurer's Kit</span>New location: <code>Content/MayjenStudio/AdventurersKit</code>. Clothing is in <code>Outfit/BodyA</code> and <code>Outfit/BodyB</code>, weapons in <code>Weapons</code>.</span></li>
+            <li data-t="changed"><span class="tag changed">Changed</span><span><span class="sn">Adventurer's Kit</span>Assets, folders and material slots renamed to one scheme: <code>SKM_BodyA_Adventurer_01_Top_a</code>, <code>MI_Sword_01_a</code>.</span></li>
+            <li data-t="changed"><span class="tag changed">Changed</span><span><span class="sn">Adventurer's Kit</span>Every weapon has its own skeleton and its own base material, like <code>SK_Axe_01</code> and <code>M_Axe_01_Base</code>. Both shields share <code>SK_Shield_01</code>.</span></li>
+            <li data-t="changed"><span class="tag changed">Changed</span><span><span class="sn">Adventurer's Kit</span>The arrow has its own material, <code>MI_Arrow_01_a</code>, so you can recolour it separately from the bow.</span></li>
+            <li data-t="changed"><span class="tag changed">Changed</span><span><span class="sn">Adventurer's Kit</span>Grayscale maps of clothing and weapons brought to one brightness level, the same as in Stylized Characters.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="set">
         <div class="set-head"><h3>All sets</h3><span class="small">1 change</span></div>
         <div class="day"><time datetime="2026-11-25">25 Nov 2026</time>
           <ul class="entries">
@@ -376,15 +390,26 @@ section { scroll-margin-top: 20px; }
     if (name === 'All sets') return;
     var o = document.createElement('option'); o.value = name; o.textContent = name + ' (' + s.querySelectorAll('.entries li').length + ')'; pick.appendChild(o);
   });
+  // One list for all sets, newest day first: the days of every set are merged by date.
+  var all = document.createElement('div'); all.className = 'set'; var byDate = {};
+  sets.forEach(function (s) {
+    s.querySelectorAll('.entries li').forEach(function (li) { li.dataset.set = s.dataset.set; });
+    Array.prototype.slice.call(s.querySelectorAll('.day')).forEach(function (d) {
+      var k = d.querySelector('time').getAttribute('datetime');
+      if (!byDate[k]) { byDate[k] = d; return; }
+      var ul = byDate[k].querySelector('.entries'); Array.prototype.slice.call(d.querySelectorAll('.entries li')).forEach(function (li) { ul.appendChild(li); });
+    });
+  });
+  Object.keys(byDate).sort().reverse().forEach(function (k) { all.appendChild(byDate[k]); });
+  sets[0].parentNode.insertBefore(all, sets[0]); sets.forEach(function (s) { s.parentNode.removeChild(s); });
   function apply() {
     var set = pick.value, shown = 0;
     buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.f === type)); });
-    sets.forEach(function (s) {
-      var setOk = set === 'all' || s.dataset.set === set || s.dataset.set === 'All sets';
-      s.querySelectorAll('.entries li').forEach(function (li) { li.hidden = !setOk || (type !== 'all' && li.dataset.t !== type); if (!li.hidden) shown++; });
-      s.querySelectorAll('.day').forEach(function (d) { d.hidden = !d.querySelector('.entries li:not([hidden])'); });
-      s.hidden = !s.querySelector('.day:not([hidden])');
+    all.querySelectorAll('.entries li').forEach(function (li) {
+      var setOk = set === 'all' || li.dataset.set === set || li.dataset.set === 'All sets';
+      li.hidden = !setOk || (type !== 'all' && li.dataset.t !== type); if (!li.hidden) shown++;
     });
+    all.querySelectorAll('.day').forEach(function (d) { d.hidden = !d.querySelector('.entries li:not([hidden])'); });
     empty.hidden = shown > 0;
   }
   buttons.forEach(function (b) { b.addEventListener('click', function () { type = b.dataset.f; apply(); }); });
@@ -401,6 +426,12 @@ section { scroll-margin-top: 20px; }
     return D('Body' + b, [].concat(x('SKM_Body' + b, parts), ['SK_Body' + b, 'PA_Body' + b], extra, [
       D('Materials', (b === 'A' ? ['M_Body_Base'] : []).concat(x('MI_Body' + b + '_', abc), x('MI_Body' + b + '_NoUnderwear_', abc))),
       D('Textures', x('T_Body' + b + '_01_', mapsId).concat(x('T_Body' + b + '_01_NoUnderwear_', mapsId)))]));
+  }
+  function weapon(folder, items, textured) {
+    var kids = x('SKM_', items).concat(x('SK_', items), x('PA_', items)), mats = [], tex = [];
+    items.forEach(function (i) { mats.push('M_' + i + '_Base', 'MI_' + i + '_a'); });
+    (textured || items).forEach(function (i) { tex = tex.concat(x('T_' + i + '_', mapsId)); });
+    return D(folder, kids.concat([D('Materials', mats), D('Textures', tex)]));
   }
   var tree = D('Content/MayjenStudio', [
     D('StylizedCharacters', [
@@ -421,7 +452,25 @@ section { scroll-margin-top: 20px; }
         D('Materials', x('MI_BodyA_Eyebrows_01_', abc).concat(x('MI_BodyB_Eyebrows_01_', abc))),
         D('Textures', x('T_BodyA_Eyebrows_01_', maps).concat(x('T_BodyB_Eyebrows_01_', maps)))])]),
       D('Makeup', ['T_BodyA_Head_Blush_01_Mask', 'T_BodyA_Head_Lipstick_01', 'T_BodyB_Head_Blush_01_Mask', 'T_BodyB_Head_Eyeliner_01_Mask', 'T_BodyB_Head_Eyeshadow_01_Mask', 'T_BodyB_Head_Lipstick_01_Mask', 'T_BodyB_Head_01_Eyelashes_01_Mask', 'T_Head_Eyelashes_01_Mask'])
-    ], 'one folder per set', true),
+    ], 'one folder per set'),
+    D('AdventurersKit', [
+      D('Outfit', ['A', 'B'].map(function (b) {
+        var p = 'Body' + b + '_Adventurer_01';
+        return D('Body' + b, [].concat(x('SKM_' + p + '_', ['Boots', 'FullSet', 'Gloves', 'Pants_Bags', 'Pants_Belt', 'Pants_a', 'Pants_b', 'Pants_c', 'Pants_d', 'Top_a', 'Top_b', 'Top_c', 'Top_d']), ['SK_' + p + '_FullSet',
+          D('Rigs', ['PA_' + p + '_FullSet']),
+          D('Materials', (b === 'A' ? ['M_Adventurer_01_Base'] : []).concat(x('MI_' + p + '_', abc))),
+          D('Textures', x('T_' + p + '_', ['Grayscale', 'ID_01', 'ID_02', 'ID_03', 'M_R_AO', 'N']))]));
+      })),
+      D('Weapons', [
+        weapon('Axe_01', ['Axe_01']),
+        weapon('Bow_01', ['Arrow_01', 'Bow_01', 'Quiver_01'], ['Bow_01', 'Quiver_01']),
+        weapon('Dagger_01', ['Dagger_01']),
+        weapon('Greatsword_01', ['Greatsword_01']),
+        D('Shield_01', ['SKM_Shield_01_L', 'SKM_Shield_01_R', 'SK_Shield_01', 'PA_Shield_01', 'PA_Shield_01_R',
+          D('Materials', ['M_Shield_01_Base', 'MI_Shield_01_a']), D('Textures', x('T_Shield_01_', mapsId))]),
+        weapon('Sword_01', ['Sword_01'])
+      ])
+    ]),
     D('Shared', [
       D('Body', ['SKM_BodyA_Empty', 'SK_BodyA_Empty', 'SKM_BodyB_Empty', 'SK_BodyB_Empty', 'ABP_BodyA_Hair_PhysicsPostProcess', 'ABP_BodyB_Hair_PhysicsPostProcess', 'ABP_Body_PostProcess', 'CR_Body_PostProcess']),
       D('Input', ['IMC_Default', D('Actions', ['IA_Jump', 'IA_Look', 'IA_Move'])]),
@@ -432,7 +481,7 @@ section { scroll-margin-top: 20px; }
         D('Animations', ['A', 'B'].map(function (b) { return D('Body' + b, ['ABP_Body' + b, 'BS_Body' + b + '_WalkRun'].concat(x('A_Body' + b + '_', ['Idle', 'Walk_Fwd', 'Walk_InPlace', 'Run_Fwd', 'Jump', 'Fall_Loop', 'Land']))); })
           .concat([D('Poses', x('A_BodyA_Pose_0', [1, 2, 3, 4]).concat(x('A_BodyB_Pose_0', [1, 2, 3, 4, 5, 6])))]))
       ])
-    ], 'used by several sets', true)
+    ], 'used by several sets')
   ], null, true);
   var kinds = [['SKM_', 'mesh', 'Skeletal Mesh'], ['SK_', 'rig', 'Skeleton'], ['PA_', 'rig', 'Physics Asset'], ['ABP_', 'rig', 'Anim Blueprint'], ['CR_', 'rig', 'Control Rig'], ['MI_', 'mat', 'Material Instance'], ['M_', 'mat', 'Material'], ['T_', 'tex', 'Texture'], ['BP_', 'other', 'Blueprint'], ['BS_', 'other', 'Blend Space'], ['L_', 'other', 'Level'], ['A_', 'other', 'Animation'], ['IA_', 'other', 'Input Action'], ['IMC_', 'other', 'Input Mapping']];
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
