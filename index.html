@@ -230,7 +230,7 @@ section { scroll-margin-top: 20px; }
       <div class="xp" id="xp" aria-label="Folder tree, click a folder to open it"></div>
       <p class="small">Click a folder to open it. The tree shows the real content of the sets patched so far.</p>
       <ul class="plain">
-        <li>Every element has its own folder: meshes, skeletons and physics assets inside it, materials and textures in the subfolders <code>Materials</code> and <code>Textures</code>.</li>
+        <li>Every element has its own folder with its meshes and skeletons. Physics assets, post-process Anim Blueprints and Control Rigs are in the subfolder <code>Rigs</code>, materials and textures in <code>Materials</code> and <code>Textures</code>.</li>
         <li>Sets with clothing keep it in <code>Outfit/BodyA</code> and <code>Outfit/BodyB</code>; weapons, tools and items are in <code>Weapons</code>, <code>Tools</code> and <code>Items</code>.</li>
         <li>The body is a separate word in every name: <code>SKM_BodyA_Hairstyle_01</code>, <code>T_BodyA_Beard_01_N</code>. A name without it means the asset is shared by both bodies, like <code>T_Hairstyle_01_N</code>.</li>
         <li>The demo level of a set is <code>Shared/Demo/Levels/L_&lt;SetName&gt;_Preview</code>, for example <code>L_StylizedCharacters_Preview</code>.</li>
@@ -278,6 +278,7 @@ section { scroll-margin-top: 20px; }
           <ul class="entries">
             <li data-t="fixed"><span class="tag fixed">Fixed</span><span><span class="sn">Stylized Characters</span>Chest no longer bends with the last spine bone (<code>spine_05</code>) on both bodies. The shoulders, neck and head follow the animation as before.</span></li>
             <li data-t="changed"><span class="tag changed">Changed</span><span><span class="sn">Stylized Characters</span>Twist bones of the upper arms, thighs and calves now follow the limb, so shoulders, hips and ankles deform more smoothly when twisted. Both bodies use one shared post-process: <code>ABP_Body_PostProcess</code> in <code>Shared/Body</code>.</span></li>
+            <li data-t="changed"><span class="tag changed">Changed</span><span><span class="sn">Stylized Characters</span>Physics Assets and Control Rigs moved to the <code>Rigs</code> subfolder of each element: <code>Body/BodyA/Rigs/PA_BodyA</code>, <code>Hairstyles/Hairstyle_01/Rigs</code>.</span></li>
           </ul>
         </div>
 
@@ -422,12 +423,12 @@ section { scroll-margin-top: 20px; }
   var parts = ['', '_arms', '_feet', '_fingers', '_hands', '_legs_01', '_legs_02', '_legs_03', '_torso'];
   function D(name, kids, note, open) { return { name: name, kids: kids, note: note, open: open }; }
   function body(b, extra) {
-    return D('Body' + b, [].concat(x('SKM_Body' + b, parts), ['SK_Body' + b, 'PA_Body' + b], extra, [
+    return D('Body' + b, [].concat(x('SKM_Body' + b, parts), ['SK_Body' + b], [D('Rigs', ['PA_Body' + b].concat(extra)),
       D('Materials', (b === 'A' ? ['M_Body_Base'] : []).concat(x('MI_Body' + b + '_', abc), x('MI_Body' + b + '_NoUnderwear_', abc))),
       D('Textures', x('T_Body' + b + '_01_', mapsId).concat(x('T_Body' + b + '_01_NoUnderwear_', mapsId)))]));
   }
   function weapon(folder, items, textured) {
-    var kids = x('SKM_', items).concat(x('SK_', items), x('PA_', items)), mats = [], tex = [];
+    var kids = x('SKM_', items).concat(x('SK_', items), [D('Rigs', x('PA_', items))]), mats = [], tex = [];
     items.forEach(function (i) { mats.push('M_' + i + '_Base', 'MI_' + i + '_a'); });
     (textured || items).forEach(function (i) { tex = tex.concat(x('T_' + i + '_', mapsId)); });
     return D(folder, kids.concat([D('Materials', mats), D('Textures', tex)]));
@@ -441,10 +442,10 @@ section { scroll-margin-top: 20px; }
       D('Eyes', [D('Eyes_01', [D('Materials', ['M_Eyes_Base'].concat(x('MI_Eyes_01_', abc))),
         D('Textures', x('T_Eyes_01_', ['Grayscale', 'ID_01', 'M_R', 'N', 'Glare_Mask']))])]),
       D('Hairstyles', [
-        D('Hairstyle_01', ['SKM_BodyA_Hairstyle_01', 'SKM_BodyB_Hairstyle_01', 'SK_BodyA_Hairstyle_01', 'SK_BodyB_Hairstyle_01', 'PA_BodyA_Hairstyle_01', 'PA_BodyB_Hairstyle_01',
+        D('Hairstyle_01', ['SKM_BodyA_Hairstyle_01', 'SKM_BodyB_Hairstyle_01', 'SK_BodyA_Hairstyle_01', 'SK_BodyB_Hairstyle_01', D('Rigs', ['PA_BodyA_Hairstyle_01', 'PA_BodyB_Hairstyle_01']),
           D('Materials', ['M_Hairstyle_Base'].concat(x('MI_Hairstyle_01_', abc))), D('Textures', x('T_Hairstyle_01_', maps))], null, true),
-        D('Hairstyle_02', [].concat(x('SKM_BodyA_Hairstyle_02_', ['a', 'b']), x('SKM_BodyB_Hairstyle_02_', ['a', 'b']), x('SK_BodyA_Hairstyle_02_', ['a', 'b']), x('SK_BodyB_Hairstyle_02_', ['a', 'b']), x('PA_BodyA_Hairstyle_02_', ['a', 'b']), x('PA_BodyB_Hairstyle_02_', ['a', 'b']),
-          [D('Materials', x('MI_Hairstyle_02_', abc)), D('Textures', x('T_Hairstyle_02_', maps))]))], null, true),
+        D('Hairstyle_02', [].concat(x('SKM_BodyA_Hairstyle_02_', ['a', 'b']), x('SKM_BodyB_Hairstyle_02_', ['a', 'b']), x('SK_BodyA_Hairstyle_02_', ['a', 'b']), x('SK_BodyB_Hairstyle_02_', ['a', 'b']),
+          [D('Rigs', x('PA_BodyA_Hairstyle_02_', ['a', 'b']).concat(x('PA_BodyB_Hairstyle_02_', ['a', 'b']))), D('Materials', x('MI_Hairstyle_02_', abc)), D('Textures', x('T_Hairstyle_02_', maps))]))], null, true),
       D('Beards', [D('Beard_01', ['SKM_BodyA_Beard_01', 'SK_BodyA_Beard_01', D('Materials', x('MI_BodyA_Beard_01_', abc)), D('Textures', x('T_BodyA_Beard_01_', maps))])]),
       D('Mustaches', [D('Mustache_01', ['SKM_BodyA_Mustache_01', 'SK_BodyA_Mustache_01', D('Materials', x('MI_BodyA_Mustache_01_', abc)), D('Textures', x('T_BodyA_Mustache_01_', maps))])]),
       D('Eyebrows', [D('Eyebrows_01', ['SKM_BodyA_Eyebrows_01', 'SKM_BodyB_Eyebrows_01',
@@ -465,7 +466,7 @@ section { scroll-margin-top: 20px; }
         weapon('Bow_01', ['Arrow_01', 'Bow_01', 'Quiver_01'], ['Bow_01', 'Quiver_01']),
         weapon('Dagger_01', ['Dagger_01']),
         weapon('Greatsword_01', ['Greatsword_01']),
-        D('Shield_01', ['SKM_Shield_01_L', 'SKM_Shield_01_R', 'SK_Shield_01', 'PA_Shield_01', 'PA_Shield_01_R',
+        D('Shield_01', ['SKM_Shield_01_L', 'SKM_Shield_01_R', 'SK_Shield_01', D('Rigs', ['PA_Shield_01']),
           D('Materials', ['M_Shield_01_Base', 'MI_Shield_01_a']), D('Textures', x('T_Shield_01_', mapsId))]),
         weapon('Sword_01', ['Sword_01'])
       ])
