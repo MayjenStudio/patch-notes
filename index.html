@@ -99,6 +99,7 @@ section { scroll-margin-top: 20px; }
 .sets { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 0.9rem; }
 .sets li { display: flex; justify-content: space-between; gap: 10px; }
 .sets .done { color: var(--added); font-weight: 600; }
+.sets .wip { color: var(--fixed); font-weight: 600; white-space: nowrap; }
 .sets .todo { color: var(--muted); }
 .small { font-size: 0.85rem; color: var(--muted); }
 
@@ -176,10 +177,10 @@ section { scroll-margin-top: 20px; }
     </nav>
     <div class="card" aria-label="Progress by set">
     <h3>Sets updated</h3>
-    <div class="bar" role="img" aria-label="1 of 21 sets updated"><span style="width:4.8%"></span></div>
-    <p class="small">1 of 21 sets is patched. The release comes when all 21 are done.</p>
+    <div class="bar" role="img" aria-label="0 of 21 sets done, 2 in progress"><span style="width:0%"></span></div>
+    <p class="small">2 of 21 sets are in progress, none is finished yet. The release comes when all 21 are done.</p>
     <ul class="sets">
-      <li><span>Stylized Characters</span><span class="done">Done</span></li>
+      <li><span>Stylized Characters</span><span class="wip">In progress</span></li>
       <li><span>Customization Pack 01</span><span class="todo">Next</span></li>
       <li><span>Customization Pack 02 (Elves)</span><span class="todo">Next</span></li>
       <li><span>Casual Set 01</span><span class="todo">Next</span></li>
@@ -191,7 +192,7 @@ section { scroll-margin-top: 20px; }
       <li><span>Casual Set 07</span><span class="todo">Next</span></li>
       <li><span>Casual Set 08</span><span class="todo">Next</span></li>
       <li><span>Casual Set 09 (Merchant)</span><span class="todo">Next</span></li>
-      <li><span>Adventurer's Kit</span><span class="todo">Next</span></li>
+      <li><span>Adventurer's Kit</span><span class="wip">In progress</span></li>
       <li><span>Warrior Set 01</span><span class="todo">Next</span></li>
       <li><span>Warrior Set 02</span><span class="todo">Next</span></li>
       <li><span>Mage Set 01</span><span class="todo">Next</span></li>
