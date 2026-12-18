@@ -161,7 +161,7 @@ section { scroll-margin-top: 20px; }
 <body>
 <div class="page">
   <header>
-    <div class="status"><span class="pill">In progress</span><span>Not released yet</span><span>Updated 14 December 2026</span><span>Unreal Engine 5.4+</span></div>
+    <div class="status"><span class="pill">In progress</span><span>Not released yet</span><span>Updated 18 December 2026</span><span>Unreal Engine 5.4+</span></div>
     <h1>Mayjen Studio Patch Notes v2.0</h1>
     <p class="lead">v2.0 is a full cleanup of every Mayjen Studio character set on Fab: one shared folder structure, consistent naming, bug fixes and new texture maps. Entries are added as each change is completed.</p>
     <p class="lead"><strong>v2.0 will be released once all 21 sets are patched.</strong> Until then the versions on Fab stay as they are.</p>
@@ -355,7 +355,15 @@ section { scroll-margin-top: 20px; }
       </div>
 
       <div class="set">
-        <div class="set-head"><h3>Adventurer's Kit</h3><span class="small">5 changes</span></div>
+        <div class="set-head"><h3>Adventurer's Kit</h3><span class="small">8 changes</span></div>
+
+        <div class="day"><time datetime="2026-12-18">18 Dec 2026</time>
+          <ul class="entries">
+            <li data-t="changed"><span class="tag changed">Changed</span><span><span class="sn">Adventurer's Kit</span>Demo files moved to <code>Content/MayjenStudio/Shared/Demo</code> and renamed: <code>L_AdventurersKit_Preview</code>, <code>BP_BodyA_AdventurersKit_ThirdPerson</code>.</span></li>
+            <li data-t="changed"><span class="tag changed">Changed</span><span><span class="sn">Adventurer's Kit</span>The demo mannequin and its animations are shared by all sets: <code>Shared/Demo/Dummies</code>, <code>Shared/Demo/Animations/DummyA</code> and <code>DummyB</code>. The animations come in two versions: <code>_a</code> is the regular one, <code>_b</code> holds the arms further from the body for bulky outfits.</span></li>
+            <li data-t="changed"><span class="tag changed">Changed</span><span><span class="sn">Adventurer's Kit</span>Demo characters use Enhanced Input.</span></li>
+          </ul>
+        </div>
 
         <div class="day"><time datetime="2026-12-14">14 Dec 2026</time>
           <ul class="entries">
@@ -476,9 +484,15 @@ section { scroll-margin-top: 20px; }
       D('Input', ['IMC_Default', D('Actions', ['IA_Jump', 'IA_Look', 'IA_Move'])]),
       D('Textures', ['T_Empty_Mask']),
       D('Demo', [
-        D('Levels', ['L_StylizedCharacters_Preview', 'L_StylizedCharacters_Preview_BuiltData']),
-        D('Characters', ['BP_BodyA_StylizedCharacters_ThirdPerson', 'BP_BodyB_StylizedCharacters_ThirdPerson', 'BP_BodyA_StylizedCharacters_Preview', 'BP_BodyB_StylizedCharacters_Preview', 'BP_StylizedCharacters_GameMode']),
+        D('Levels', ['L_StylizedCharacters_Preview', 'L_StylizedCharacters_Preview_BuiltData', 'L_AdventurersKit_Preview']),
+        D('Characters', ['BP_BodyA_StylizedCharacters_ThirdPerson', 'BP_BodyB_StylizedCharacters_ThirdPerson', 'BP_BodyA_StylizedCharacters_Preview', 'BP_BodyB_StylizedCharacters_Preview', 'BP_StylizedCharacters_GameMode',
+          'BP_BodyA_AdventurersKit_ThirdPerson', 'BP_BodyB_AdventurersKit_ThirdPerson', 'BP_BodyA_AdventurersKit_Preview', 'BP_BodyB_AdventurersKit_Preview', 'BP_AdventurersKit_GameMode']),
+        D('Dummies', ['SKM_DummyA', 'SKM_DummyB', 'SK_DummyA', 'SK_DummyB', 'SKM_DummyA_AdventurersKit', 'SKM_DummyB_AdventurersKit',
+          D('Rigs', ['PA_DummyA', 'PA_DummyB']),
+          D('Materials', ['M_Dummies_Base', 'M_DummyEyes', 'MI_DummyA_a', 'MI_DummyB_a']),
+          D('Textures', x('T_DummyA_', ['Grayscale', 'ID_01', 'M_R_AO', 'N']).concat(x('T_DummyB_', ['Grayscale', 'ID_01', 'M_R_AO', 'N']), ['T_Neutral_N']))]),
         D('Animations', ['A', 'B'].map(function (b) { return D('Body' + b, ['ABP_Body' + b, 'BS_Body' + b + '_WalkRun'].concat(x('A_Body' + b + '_', ['Idle', 'Walk_Fwd', 'Walk_InPlace', 'Run_Fwd', 'Jump', 'Fall_Loop', 'Land']))); })
+          .concat(['A', 'B'].map(function (b) { return D('Dummy' + b, [].concat.apply([], ['a', 'b'].map(function (v) { return ['ABP_Dummy' + b + '_' + v, 'BS_Dummy' + b + '_WalkRun_' + v].concat(['Idle', 'Walk_Fwd', 'Walk_InPlace', 'Run_Fwd', 'Jump', 'Fall_Loop', 'Land'].map(function (n) { return 'A_Dummy' + b + '_' + n + '_' + v; })); }))); }))
           .concat([D('Poses', x('A_BodyA_Pose_0', [1, 2, 3, 4]).concat(x('A_BodyB_Pose_0', [1, 2, 3, 4, 5, 6])))]))
       ])
     ], 'used by several sets')
