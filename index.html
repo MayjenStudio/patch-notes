@@ -161,7 +161,7 @@ section { scroll-margin-top: 20px; }
 <body>
 <div class="page">
   <header>
-    <div class="status"><span class="pill">In progress</span><span>Not released yet</span><span>Updated 18 December 2026</span><span>Unreal Engine 5.4+</span></div>
+    <div class="status"><span class="pill">In progress</span><span>Not released yet</span><span>Updated 19 December 2026</span><span>Unreal Engine 5.4+</span></div>
     <h1>Mayjen Studio Patch Notes v2.0</h1>
     <p class="lead">v2.0 is a full cleanup of every Mayjen Studio character set on Fab: one shared folder structure, consistent naming, bug fixes and new texture maps. Entries are added as each change is completed.</p>
     <p class="lead"><strong>v2.0 will be released once all 21 sets are patched.</strong> Until then the versions on Fab stay as they are.</p>
@@ -355,7 +355,13 @@ section { scroll-margin-top: 20px; }
       </div>
 
       <div class="set">
-        <div class="set-head"><h3>Adventurer's Kit</h3><span class="small">8 changes</span></div>
+        <div class="set-head"><h3>Adventurer's Kit</h3><span class="small">9 changes</span></div>
+
+        <div class="day"><time datetime="2026-12-19">19 Dec 2026</time>
+          <ul class="entries">
+            <li data-t="fixed"><span class="tag fixed">Fixed</span><span><span class="sn">Adventurer's Kit</span>Topology of the BodyA tops <code>SKM_BodyA_Adventurer_01_Top_a</code> and <code>SKM_BodyA_Adventurer_01_Top_b</code> reworked, so they no longer clip.</span></li>
+          </ul>
+        </div>
 
         <div class="day"><time datetime="2026-12-18">18 Dec 2026</time>
           <ul class="entries">
@@ -459,7 +465,7 @@ section { scroll-margin-top: 20px; }
       D('Eyebrows', [D('Eyebrows_01', ['SKM_BodyA_Eyebrows_01', 'SKM_BodyB_Eyebrows_01',
         D('Materials', x('MI_BodyA_Eyebrows_01_', abc).concat(x('MI_BodyB_Eyebrows_01_', abc))),
         D('Textures', x('T_BodyA_Eyebrows_01_', maps).concat(x('T_BodyB_Eyebrows_01_', maps)))])]),
-      D('Makeup', ['T_BodyA_Head_Blush_01_Mask', 'T_BodyA_Head_Lipstick_01', 'T_BodyB_Head_Blush_01_Mask', 'T_BodyB_Head_Eyeliner_01_Mask', 'T_BodyB_Head_Eyeshadow_01_Mask', 'T_BodyB_Head_Lipstick_01_Mask', 'T_BodyB_Head_01_Eyelashes_01_Mask', 'T_Head_Eyelashes_01_Mask'])
+      D('Makeup', ['T_BodyA_Head_Blush_01_Mask', 'T_BodyA_Head_Lipstick_01_Mask', 'T_BodyB_Head_Blush_01_Mask', 'T_BodyB_Head_Eyeliner_01_Mask', 'T_BodyB_Head_Eyeshadow_01_Mask', 'T_BodyB_Head_Lipstick_01_Mask', 'T_BodyB_Head_01_Eyelashes_01_Mask', 'T_Head_Eyelashes_01_Mask'])
     ], 'one folder per set'),
     D('AdventurersKit', [
       D('Outfit', ['A', 'B'].map(function (b) {
