@@ -161,7 +161,7 @@ section { scroll-margin-top: 20px; }
 <body>
 <div class="page">
   <header>
-    <div class="status"><span class="pill">In progress</span><span>Not released yet</span><span>Updated 19 December 2026</span><span>Unreal Engine 5.4+</span></div>
+    <div class="status"><span class="pill">In progress</span><span>Not released yet</span><span>Updated 23 December 2026</span><span>Unreal Engine 5.4+</span></div>
     <h1>Mayjen Studio Patch Notes v2.0</h1>
     <p class="lead">v2.0 is a full cleanup of every Mayjen Studio character set on Fab: one shared folder structure, consistent naming, bug fixes and new texture maps. Entries are added as each change is completed.</p>
     <p class="lead"><strong>v2.0 will be released once all 21 sets are patched.</strong> Until then the versions on Fab stay as they are.</p>
@@ -177,10 +177,10 @@ section { scroll-margin-top: 20px; }
     </nav>
     <div class="card" aria-label="Progress by set">
     <h3>Sets updated</h3>
-    <div class="bar" role="img" aria-label="1 of 21 sets patched, 1 in progress"><span style="width:4.8%"></span></div>
+    <div class="bar" role="img" aria-label="1 of 21 sets patched, 2 in progress"><span style="width:4.8%"></span></div>
     <ul class="sets">
       <li><span>Stylized Characters</span><span class="wip">In progress</span></li>
-      <li><span>Customization Pack 01</span><span class="todo">Next</span></li>
+      <li><span>Customization Pack 01</span><span class="wip">In progress</span></li>
       <li><span>Customization Pack 02 (Elves)</span><span class="todo">Next</span></li>
       <li><span>Casual Set 01</span><span class="todo">Next</span></li>
       <li><span>Casual Set 02</span><span class="todo">Next</span></li>
@@ -355,6 +355,17 @@ section { scroll-margin-top: 20px; }
       </div>
 
       <div class="set">
+        <div class="set-head"><h3>Customization Pack 01</h3><span class="small">2 changes</span></div>
+
+        <div class="day"><time datetime="2026-12-23">23 Dec 2026</time>
+          <ul class="entries">
+            <li data-t="changed"><span class="tag changed">Changed</span><span><span class="sn">Customization Pack 01</span>New folder structure: the pack is now in <code>Content/MayjenStudio/CustomizationPack01</code>. Assets are grouped by element instead of by body, for example <code>Heads/Head_02</code> and <code>Hairstyles/Hairstyle_03</code>. The demo level is <code>Shared/Demo/Levels/L_CustomizationPack01_Preview</code>.</span></li>
+            <li data-t="changed"><span class="tag changed">Changed</span><span><span class="sn">Customization Pack 01</span>Assets, folders and material slots renamed to one scheme: <code>SKM_HairA_03</code> is now <code>SKM_BodyA_Hairstyle_03</code>, <code>MI_HeadA_02_a</code> is now <code>MI_BodyA_Head_02_a</code>.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="set">
         <div class="set-head"><h3>Adventurer's Kit</h3><span class="small">9 changes</span></div>
 
         <div class="day"><time datetime="2026-12-19">19 Dec 2026</time>
@@ -467,6 +478,90 @@ section { scroll-margin-top: 20px; }
         D('Textures', x('T_BodyA_Eyebrows_01_', maps).concat(x('T_BodyB_Eyebrows_01_', maps)))])]),
       D('Makeup', ['T_BodyA_Head_Blush_01_Mask', 'T_BodyA_Head_Lipstick_01_Mask', 'T_BodyB_Head_Blush_01_Mask', 'T_BodyB_Head_Eyeliner_01_Mask', 'T_BodyB_Head_Eyeshadow_01_Mask', 'T_BodyB_Head_Lipstick_01_Mask', 'T_BodyB_Head_01_Eyelashes_01_Mask', 'T_Head_Eyelashes_01_Mask'])
     ], 'one folder per set'),
+    D('CustomizationPack01', [D('Beards', [D('Beard_02', [].concat(['SKM_BodyA_Beard_02', 'SK_BodyA_Beard_02'], [D('Materials', x('MI_BodyA_Beard_02_', ['a', 'b', 'c', 'd'])),
+          D('Textures', ['T_BodyA_Beard_02_Grayscale', 'T_BodyA_Beard_02_N', 'T_BodyA_Beard_02_M_R_AO'])])),
+        D('Beard_03', [].concat(['SKM_BodyA_Beard_03_a', 'SKM_BodyA_Beard_03_b', 'SK_BodyA_Beard_03'], [D('Materials', x('MI_BodyA_Beard_03_', ['a', 'b', 'c', 'd'])),
+          D('Textures', ['T_BodyA_Beard_03_Grayscale', 'T_BodyA_Beard_03_N', 'T_BodyA_Beard_03_M_R_AO'])])),
+        D('Beard_04', [].concat(['SKM_BodyA_Beard_04', 'SK_BodyA_Beard_04'], [D('Materials', x('MI_BodyA_Beard_04_', ['a', 'b', 'c', 'd'])),
+          D('Textures', ['T_BodyA_Beard_04_Grayscale', 'T_BodyA_Beard_04_N', 'T_BodyA_Beard_04_M_R_AO'])])),
+        D('Beard_05', [].concat(['SKM_BodyA_Beard_05', 'SK_BodyA_Beard_05'], [D('Materials', x('MI_BodyA_Beard_05_', ['a', 'b', 'c', 'd'])),
+          D('Textures', ['T_BodyA_Beard_05_Grayscale', 'T_BodyA_Beard_05_N', 'T_BodyA_Beard_05_M_R_AO'])])),
+        D('Beard_06', [].concat(['SKM_BodyA_Beard_06', 'SK_BodyA_Beard_06'], [D('Materials', x('MI_BodyA_Beard_06_', ['a', 'b', 'c', 'd'])),
+          D('Textures', ['T_BodyA_Beard_06_Grayscale', 'T_BodyA_Beard_06_N', 'T_BodyA_Beard_06_M_R_AO'])]))]),
+      D('Eyebrows', [D('Eyebrows_02', [].concat(['SKM_BodyA_Eyebrows_02', 'SKM_BodyB_Eyebrows_02'], [D('Materials', [].concat(x('MI_BodyA_Eyebrows_02_', ['a', 'b', 'c', 'd']), x('MI_BodyB_Eyebrows_02_', ['a', 'b', 'c', 'd']))),
+          D('Textures', ['T_BodyA_Eyebrows_02_Grayscale', 'T_BodyA_Eyebrows_02_N', 'T_BodyA_Eyebrows_02_M_R_AO', 'T_BodyB_Eyebrows_02_Grayscale', 'T_BodyB_Eyebrows_02_N', 'T_BodyB_Eyebrows_02_M_R_AO'])])),
+        D('Eyebrows_03', [].concat(['SKM_BodyA_Eyebrows_03', 'SKM_BodyB_Eyebrows_03'], [D('Materials', [].concat(x('MI_BodyA_Eyebrows_03_', ['a', 'b', 'c', 'd']), x('MI_BodyB_Eyebrows_03_', ['a', 'b', 'c', 'd']))),
+          D('Textures', ['T_BodyA_Eyebrows_03_Grayscale', 'T_BodyA_Eyebrows_03_N', 'T_BodyA_Eyebrows_03_M_R_AO', 'T_BodyB_Eyebrows_03_Grayscale', 'T_BodyB_Eyebrows_03_N', 'T_BodyB_Eyebrows_03_M_R_AO'])])),
+        D('Eyebrows_04', [].concat(['SKM_BodyA_Eyebrows_04', 'SKM_BodyB_Eyebrows_04'], [D('Materials', [].concat(x('MI_BodyA_Eyebrows_04_', ['a', 'b', 'c', 'd']), x('MI_BodyB_Eyebrows_04_', ['a', 'b', 'c', 'd']))),
+          D('Textures', ['T_BodyA_Eyebrows_04_Grayscale', 'T_BodyA_Eyebrows_04_N', 'T_BodyA_Eyebrows_04_M_R_AO', 'T_BodyB_Eyebrows_04_Grayscale', 'T_BodyB_Eyebrows_04_N', 'T_BodyB_Eyebrows_04_M_R_AO'])])),
+        D('Eyebrows_05', [].concat(['SKM_BodyA_Eyebrows_05', 'SKM_BodyB_Eyebrows_05'], [D('Materials', [].concat(x('MI_BodyA_Eyebrows_05_', ['a', 'b', 'c', 'd']), x('MI_BodyB_Eyebrows_05_', ['a', 'b', 'c', 'd']))),
+          D('Textures', ['T_BodyA_Eyebrows_05_Grayscale', 'T_BodyA_Eyebrows_05_N', 'T_BodyA_Eyebrows_05_M_R_AO', 'T_BodyB_Eyebrows_05_Grayscale', 'T_BodyB_Eyebrows_05_N', 'T_BodyB_Eyebrows_05_M_R_AO'])])),
+        D('Eyebrows_06', [].concat(['SKM_BodyA_Eyebrows_06', 'SKM_BodyB_Eyebrows_06'], [D('Materials', [].concat(x('MI_BodyA_Eyebrows_06_', ['a', 'b', 'c', 'd']), x('MI_BodyB_Eyebrows_06_', ['a', 'b', 'c', 'd']))),
+          D('Textures', ['T_BodyA_Eyebrows_06_Grayscale', 'T_BodyA_Eyebrows_06_N', 'T_BodyA_Eyebrows_06_M_R_AO', 'T_BodyB_Eyebrows_06_Grayscale', 'T_BodyB_Eyebrows_06_N', 'T_BodyB_Eyebrows_06_M_R_AO'])]))]),
+      D('Eyes', [D('Eyes_02', [D('Materials', [].concat(['M_Eyes_Base'], x('MI_Eyes_02_', ['a', 'b', 'c', 'd']))),
+          D('Textures', ['T_Eyes_02_Glare_Mask', 'T_Eyes_02_Grayscale', 'T_Eyes_02_ID_01', 'T_Eyes_02_M_R', 'T_Neutral_N'])]),
+        D('Eyes_03', [D('Materials', x('MI_Eyes_03_', ['a', 'b', 'c', 'd'])),
+          D('Textures', ['T_Eyes_03_Glare_Mask', 'T_Eyes_03_Grayscale', 'T_Eyes_03_ID_01', 'T_Eyes_03_M_R'])]),
+        D('Eyes_04', [D('Materials', x('MI_Eyes_04_', ['a', 'b', 'c', 'd'])),
+          D('Textures', ['T_Eyes_04_Glare_Mask', 'T_Eyes_04_Grayscale', 'T_Eyes_04_ID_01', 'T_Eyes_04_M_R'])]),
+        D('Eyes_05', [D('Materials', x('MI_Eyes_05_', ['a', 'b', 'c', 'd'])),
+          D('Textures', ['T_Eyes_05_Glare_Mask', 'T_Eyes_05_Grayscale', 'T_Eyes_05_ID_01', 'T_Eyes_05_M_R'])])]),
+      D('Hairstyles', [D('Hairstyle_03', [].concat(['SKM_BodyA_Hairstyle_03', 'SKM_BodyB_Hairstyle_03', 'SK_BodyA_Hairstyle_03', 'SK_BodyB_Hairstyle_03'], [D('Materials', [].concat(['M_Hairstyle_Base'], x('MI_Hairstyle_03_', ['a', 'b', 'c', 'd']))),
+          D('Rigs', ['PA_BodyA_Hairstyle_03', 'PA_BodyB_Hairstyle_03']),
+          D('Textures', ['T_Hairstyle_03_Grayscale', 'T_Hairstyle_03_N', 'T_Hairstyle_03_M_R_AO'])])),
+        D('Hairstyle_04', [].concat(['SKM_BodyA_Hairstyle_04_a', 'SKM_BodyA_Hairstyle_04_b', 'SKM_BodyB_Hairstyle_04_a', 'SKM_BodyB_Hairstyle_04_b', 'SK_BodyA_Hairstyle_04', 'SK_BodyB_Hairstyle_04'], [D('Materials', [].concat(['M_Hairstyle_Base_02'], x('MI_Hairstyle_04_', ['a', 'b', 'c', 'd']))),
+          D('Rigs', ['PA_BodyA_Hairstyle_04', 'PA_BodyB_Hairstyle_04']),
+          D('Textures', ['T_Hairstyle_04_Grayscale', 'T_Hairstyle_04_N', 'T_Hairstyle_04_ID_01', 'T_Hairstyle_04_M_R_AO'])])),
+        D('Hairstyle_05', [].concat(['SKM_BodyA_Hairstyle_05', 'SKM_BodyB_Hairstyle_05', 'SK_BodyA_Hairstyle_05', 'SK_BodyB_Hairstyle_05'], [D('Materials', x('MI_Hairstyle_05_', ['a', 'b', 'c', 'd'])),
+          D('Rigs', ['PA_BodyA_Hairstyle_05', 'PA_BodyB_Hairstyle_05']),
+          D('Textures', ['T_Hairstyle_05_Grayscale', 'T_Hairstyle_05_N', 'T_Hairstyle_05_M_R_AO'])])),
+        D('Hairstyle_06', [].concat(['SKM_BodyA_Hairstyle_06', 'SKM_BodyB_Hairstyle_06', 'SK_BodyA_Hairstyle_06', 'SK_BodyB_Hairstyle_06'], [D('Materials', x('MI_Hairstyle_06_', ['a', 'b', 'c', 'd'])),
+          D('Textures', ['T_Hairstyle_06_Grayscale', 'T_Hairstyle_06_N', 'T_Hairstyle_06_M_R_AO'])])),
+        D('Hairstyle_07', [].concat(['SKM_BodyA_Hairstyle_07', 'SKM_BodyB_Hairstyle_07', 'SK_BodyA_Hairstyle_07', 'SK_BodyB_Hairstyle_07'], [D('Materials', x('MI_Hairstyle_07_', ['a', 'b', 'c', 'd'])),
+          D('Rigs', ['PA_BodyA_Hairstyle_07', 'PA_BodyB_Hairstyle_07']),
+          D('Textures', ['T_Hairstyle_07_Grayscale', 'T_Hairstyle_07_N', 'T_Hairstyle_07_M_R_AO'])])),
+        D('Hairstyle_08', [].concat(['SKM_BodyA_Hairstyle_08_a', 'SKM_BodyA_Hairstyle_08_b', 'SKM_BodyB_Hairstyle_08_a', 'SKM_BodyB_Hairstyle_08_b', 'SK_BodyA_Hairstyle_08', 'SK_BodyB_Hairstyle_08'], [D('Materials', x('MI_Hairstyle_08_', ['a', 'b', 'c', 'd'])),
+          D('Rigs', ['PA_BodyA_Hairstyle_08', 'PA_BodyB_Hairstyle_08']),
+          D('Textures', ['T_Hairstyle_08_Grayscale', 'T_Hairstyle_08_N', 'T_Hairstyle_08_ID_01', 'T_Hairstyle_08_M_R_AO'])])),
+        D('Hairstyle_09', [].concat(['SKM_BodyA_Hairstyle_09', 'SKM_BodyB_Hairstyle_09', 'SK_BodyA_Hairstyle_09', 'SK_BodyB_Hairstyle_09'], [D('Materials', x('MI_Hairstyle_09_', ['a', 'b', 'c', 'd'])),
+          D('Rigs', ['PA_BodyA_Hairstyle_09', 'PA_BodyB_Hairstyle_09']),
+          D('Textures', ['T_Hairstyle_09_Grayscale', 'T_Hairstyle_09_N', 'T_Hairstyle_09_M_R_AO'])])),
+        D('Hairstyle_10', [].concat(['SKM_BodyA_Hairstyle_10', 'SKM_BodyB_Hairstyle_10', 'SK_BodyA_Hairstyle_10', 'SK_BodyB_Hairstyle_10'], [D('Materials', x('MI_Hairstyle_10_', ['a', 'b', 'c', 'd'])),
+          D('Rigs', ['PA_BodyA_Hairstyle_10', 'PA_BodyB_Hairstyle_10']),
+          D('Textures', ['T_Hairstyle_10_Grayscale', 'T_Hairstyle_10_N', 'T_Hairstyle_10_ID_01', 'T_Hairstyle_10_M_R_AO'])])),
+        D('Hairstyle_11', [].concat(['SKM_BodyA_Hairstyle_11', 'SKM_BodyB_Hairstyle_11', 'SK_BodyA_Hairstyle_11', 'SK_BodyB_Hairstyle_11'], [D('Materials', x('MI_Hairstyle_11_', ['a', 'b', 'c', 'd'])),
+          D('Rigs', ['PA_BodyA_Hairstyle_11', 'PA_BodyB_Hairstyle_11']),
+          D('Textures', ['T_Hairstyle_11_Grayscale', 'T_Hairstyle_11_N', 'T_Hairstyle_11_ID_01', 'T_Hairstyle_11_M_R_AO'])])),
+        D('Hairstyle_12', [].concat(['SKM_BodyA_Hairstyle_12', 'SKM_BodyB_Hairstyle_12', 'SK_BodyA_Hairstyle_12', 'SK_BodyB_Hairstyle_12'], [D('Materials', x('MI_Hairstyle_12_', ['a', 'b', 'c', 'd'])),
+          D('Rigs', ['PA_BodyA_Hairstyle_12', 'PA_BodyB_Hairstyle_12']),
+          D('Textures', ['T_Hairstyle_12_Grayscale', 'T_Hairstyle_12_N', 'T_Hairstyle_12_M_R_AO'])]))]),
+      D('Heads', [D('Head_02', [].concat(['SKM_BodyA_Head_02', 'SKM_BodyB_Head_02'], [D('Materials', [].concat(['M_Head_Base'], x('MI_BodyA_Head_02_', ['a', 'b', 'c', 'd']), x('MI_BodyB_Head_02_', ['a', 'b', 'c', 'd']))),
+          D('Rigs', ['PA_BodyA_Head_02', 'PA_BodyB_Head_02']),
+          D('Textures', ['T_BodyA_Head_02_Grayscale', 'T_BodyA_Head_02_N', 'T_BodyA_Head_02_ID_01', 'T_BodyA_Head_02_M_R_AO', 'T_BodyB_Head_02_Grayscale', 'T_BodyB_Head_02_N', 'T_BodyB_Head_02_ID_01', 'T_BodyB_Head_02_M_R_AO'])])),
+        D('Head_03', [].concat(['SKM_BodyA_Head_03', 'SKM_BodyB_Head_03'], [D('Materials', [].concat(x('MI_BodyA_Head_03_', ['a', 'b', 'c', 'd']), x('MI_BodyB_Head_03_', ['a', 'b', 'c', 'd']))),
+          D('Rigs', ['PA_BodyA_Head_03', 'PA_BodyB_Head_03']),
+          D('Textures', ['T_BodyA_Head_03_Grayscale', 'T_BodyA_Head_03_N', 'T_BodyA_Head_03_M_R_AO', 'T_BodyB_Head_03_Grayscale', 'T_BodyB_Head_03_N', 'T_BodyB_Head_03_M_R_AO'])])),
+        D('Head_04', [].concat(['SKM_BodyA_Head_04', 'SKM_BodyB_Head_04'], [D('Materials', [].concat(x('MI_BodyA_Head_04_', ['a', 'b', 'c', 'd']), x('MI_BodyB_Head_04_', ['a', 'b', 'c', 'd']))),
+          D('Rigs', ['PA_BodyA_Head_04', 'PA_BodyB_Head_04']),
+          D('Textures', ['T_BodyA_Head_04_Grayscale', 'T_BodyA_Head_04_N', 'T_BodyA_Head_04_M_R_AO', 'T_BodyB_Head_04_Grayscale', 'T_BodyB_Head_04_N', 'T_BodyB_Head_04_M_R_AO'])])),
+        D('Head_05', [].concat(['SKM_BodyA_Head_05', 'SKM_BodyB_Head_05'], [D('Materials', [].concat(x('MI_BodyA_Head_05_', ['a', 'b', 'c', 'd']), x('MI_BodyB_Head_05_', ['a', 'b', 'c', 'd']))),
+          D('Rigs', ['PA_BodyA_Head_05', 'PA_BodyB_Head_05']),
+          D('Textures', ['T_BodyA_Head_05_Grayscale', 'T_BodyA_Head_05_N', 'T_BodyA_Head_05_M_R_AO', 'T_BodyB_Head_05_Grayscale', 'T_BodyB_Head_05_N', 'T_BodyB_Head_05_M_R_AO'])])),
+        D('Head_06', [].concat(['SKM_BodyA_Head_06', 'SKM_BodyB_Head_06'], [D('Materials', [].concat(x('MI_BodyA_Head_06_', ['a', 'b', 'c', 'd']), x('MI_BodyB_Head_06_', ['a', 'b', 'c', 'd']))),
+          D('Rigs', ['PA_BodyA_Head_06', 'PA_BodyB_Head_06']),
+          D('Textures', ['T_BodyA_Head_06_Grayscale', 'T_BodyA_Head_06_N', 'T_BodyA_Head_06_M_R_AO', 'T_BodyB_Head_06_Grayscale', 'T_BodyB_Head_06_N', 'T_BodyB_Head_06_M_R_AO'])]))]),
+      D('Makeup', ['T_BodyA_Head_Blush_01_Mask', 'T_BodyA_Head_Blush_02_Mask', 'T_BodyA_Head_Blush_03_Mask', 'T_BodyA_Head_Blush_04_Mask', 'T_BodyA_Head_Blush_05_Mask', 'T_BodyA_Head_Blush_06_Mask', 'T_BodyA_Head_Blush_07_Mask', 'T_BodyA_Head_Blush_08_Mask', 'T_BodyA_Head_Extra_01_Mask', 'T_BodyA_Head_Eyeliner_01_Mask', 'T_BodyA_Head_Eyeliner_02_Mask', 'T_BodyA_Head_Eyeliner_03_Mask', 'T_BodyA_Head_Eyeshadow_01_Mask', 'T_BodyA_Head_Eyeshadow_02_Mask', 'T_BodyA_Head_Eyeshadow_03_Mask', 'T_BodyA_Head_Eyeshadow_04_Mask', 'T_BodyA_Head_Lipstick_01_Mask', 'T_BodyA_Head_Lipstick_02_Mask', 'T_BodyA_Head_Lipstick_03_Mask', 'T_BodyB_Head_Blush_01_Mask', 'T_BodyB_Head_Blush_02_Mask', 'T_BodyB_Head_Blush_03_Mask', 'T_BodyB_Head_Blush_04_Mask', 'T_BodyB_Head_Blush_05_Mask', 'T_BodyB_Head_Blush_06_Mask', 'T_BodyB_Head_Blush_07_Mask', 'T_BodyB_Head_Blush_08_Mask', 'T_BodyB_Head_Extra_01_Mask', 'T_BodyB_Head_Eyeliner_01_Mask', 'T_BodyB_Head_Eyeliner_02_Mask', 'T_BodyB_Head_Eyeliner_03_Mask', 'T_BodyB_Head_Eyeliner_04_Mask', 'T_BodyB_Head_Eyeliner_05_Mask', 'T_BodyB_Head_Eyeliner_06_Mask', 'T_BodyB_Head_Eyeliner_07_Mask', 'T_BodyB_Head_Eyeliner_08_Mask', 'T_BodyB_Head_Eyeshadow_01_Mask', 'T_BodyB_Head_Eyeshadow_02_Mask', 'T_BodyB_Head_Eyeshadow_03_Mask', 'T_BodyB_Head_Eyeshadow_04_Mask', 'T_BodyB_Head_Eyeshadow_05_Mask', 'T_BodyB_Head_Eyeshadow_06_Mask', 'T_BodyB_Head_Eyeshadow_07_Mask', 'T_BodyB_Head_Lipstick_01_Mask', 'T_BodyB_Head_Lipstick_02_Mask', 'T_BodyB_Head_Lipstick_03_Mask', 'T_BodyB_Head_Lipstick_04_Mask', 'T_BodyB_Head_Lipstick_05_Mask', 'T_BodyB_Head_Lipstick_06_Mask', 'T_BodyB_Head_Lipstick_07_Mask', 'T_BodyB_Head_Lipstick_08_Mask']),
+      D('Mustaches', [D('Mustache_02', [].concat(['SKM_BodyA_Mustache_02', 'SK_BodyA_Mustache_02'], [D('Materials', x('MI_BodyA_Mustache_02_', ['a', 'b', 'c', 'd'])),
+          D('Textures', ['T_BodyA_Mustache_02_Grayscale', 'T_BodyA_Mustache_02_N', 'T_BodyA_Mustache_02_M_R_AO'])])),
+        D('Mustache_03', [].concat(['SKM_BodyA_Mustache_03', 'SK_BodyA_Mustache_03'], [D('Materials', x('MI_BodyA_Mustache_03_', ['a', 'b', 'c', 'd'])),
+          D('Textures', ['T_BodyA_Mustache_03_Grayscale', 'T_BodyA_Mustache_03_N', 'T_BodyA_Mustache_03_M_R_AO'])])),
+        D('Mustache_04', [].concat(['SKM_BodyA_Mustache_04', 'SK_BodyA_Mustache_04'], [D('Materials', x('MI_BodyA_Mustache_04_', ['a', 'b', 'c', 'd'])),
+          D('Textures', ['T_BodyA_Mustache_04_Grayscale', 'T_BodyA_Mustache_04_N', 'T_BodyA_Mustache_04_M_R_AO'])])),
+        D('Mustache_05', [].concat(['SKM_BodyA_Mustache_05', 'SK_BodyA_Mustache_05'], [D('Materials', x('MI_BodyA_Mustache_05_', ['a', 'b', 'c', 'd'])),
+          D('Textures', ['T_BodyA_Mustache_05_Grayscale', 'T_BodyA_Mustache_05_N', 'T_BodyA_Mustache_05_M_R_AO'])])),
+        D('Mustache_06', [].concat(['SKM_BodyA_Mustache_06', 'SK_BodyA_Mustache_06'], [D('Materials', x('MI_BodyA_Mustache_06_', ['a', 'b', 'c', 'd'])),
+          D('Textures', ['T_BodyA_Mustache_06_Grayscale', 'T_BodyA_Mustache_06_N', 'T_BodyA_Mustache_06_M_R_AO'])]))]),
+      D('Tattoos', ['T_BodyA_Head_Tattoo_01_Mask', 'T_BodyA_Head_Tattoo_02_Mask', 'T_BodyA_Head_Tattoo_03_Mask', 'T_BodyA_Head_Tattoo_04_Mask', 'T_BodyA_Head_Tattoo_05_Mask', 'T_BodyA_Head_Tattoo_06_Mask', 'T_BodyA_Head_Tattoo_07_Mask', 'T_BodyA_Head_Tattoo_08_Mask', 'T_BodyA_Head_Tattoo_09_Mask', 'T_BodyA_Head_Tattoo_10_Mask', 'T_BodyA_Tattoo_01_Mask', 'T_BodyA_Tattoo_02_Mask', 'T_BodyA_Tattoo_03_Mask', 'T_BodyA_Tattoo_04_Mask', 'T_BodyA_Tattoo_05_Mask', 'T_BodyA_Tattoo_Arm_L_01_Mask', 'T_BodyA_Tattoo_Arm_L_02_Mask', 'T_BodyA_Tattoo_Arm_L_03_Mask', 'T_BodyA_Tattoo_Arm_L_04_Mask', 'T_BodyA_Tattoo_Arm_R_01_Mask', 'T_BodyA_Tattoo_Arm_R_02_Mask', 'T_BodyA_Tattoo_Arm_R_03_Mask', 'T_BodyA_Tattoo_Arm_R_04_Mask', 'T_BodyA_Tattoo_Leg_L_01_Mask', 'T_BodyA_Tattoo_Leg_L_02_Mask', 'T_BodyA_Tattoo_Leg_L_03_Mask', 'T_BodyA_Tattoo_Leg_R_01_Mask', 'T_BodyA_Tattoo_Leg_R_02_Mask', 'T_BodyA_Tattoo_Leg_R_03_Mask', 'T_BodyB_Head_Tattoo_01_Mask', 'T_BodyB_Head_Tattoo_02_Mask', 'T_BodyB_Head_Tattoo_03_Mask', 'T_BodyB_Head_Tattoo_04_Mask', 'T_BodyB_Head_Tattoo_05_Mask', 'T_BodyB_Head_Tattoo_06_Mask', 'T_BodyB_Head_Tattoo_07_Mask', 'T_BodyB_Head_Tattoo_08_Mask', 'T_BodyB_Head_Tattoo_09_Mask', 'T_BodyB_Head_Tattoo_10_Mask', 'T_BodyB_Tattoo_01_Mask', 'T_BodyB_Tattoo_02_Mask', 'T_BodyB_Tattoo_03_Mask', 'T_BodyB_Tattoo_04_Mask', 'T_BodyB_Tattoo_05_Mask', 'T_BodyB_Tattoo_Arm_L_01_Mask', 'T_BodyB_Tattoo_Arm_L_02_Mask', 'T_BodyB_Tattoo_Arm_L_03_Mask', 'T_BodyB_Tattoo_Arm_L_04_Mask', 'T_BodyB_Tattoo_Arm_R_01_Mask', 'T_BodyB_Tattoo_Arm_R_02_Mask', 'T_BodyB_Tattoo_Arm_R_03_Mask', 'T_BodyB_Tattoo_Arm_R_04_Mask', 'T_BodyB_Tattoo_Leg_L_01_Mask', 'T_BodyB_Tattoo_Leg_L_02_Mask', 'T_BodyB_Tattoo_Leg_L_03_Mask', 'T_BodyB_Tattoo_Leg_R_01_Mask', 'T_BodyB_Tattoo_Leg_R_02_Mask', 'T_BodyB_Tattoo_Leg_R_03_Mask'])]),
     D('AdventurersKit', [
       D('Outfit', ['A', 'B'].map(function (b) {
         var p = 'Body' + b + '_Adventurer_01';
@@ -488,9 +583,9 @@ section { scroll-margin-top: 20px; }
     D('Shared', [
       D('Body', ['SKM_BodyA_Empty', 'SK_BodyA_Empty', 'SKM_BodyB_Empty', 'SK_BodyB_Empty', 'ABP_BodyA_Hair_PhysicsPostProcess', 'ABP_BodyB_Hair_PhysicsPostProcess', 'ABP_Body_PostProcess', 'CR_Body_PostProcess']),
       D('Input', ['IMC_Default', D('Actions', ['IA_Jump', 'IA_Look', 'IA_Move'])]),
-      D('Textures', ['T_Empty_Mask']),
+      D('Textures', ['T_Empty_Mask', 'T_Head_Eyelashes_01_Mask']),
       D('Demo', [
-        D('Levels', ['L_StylizedCharacters_Preview', 'L_StylizedCharacters_Preview_BuiltData', 'L_AdventurersKit_Preview']),
+        D('Levels', ['L_StylizedCharacters_Preview', 'L_StylizedCharacters_Preview_BuiltData', 'L_AdventurersKit_Preview', 'L_CustomizationPack01_Preview', 'L_CustomizationPack01_Preview_BuiltData']),
         D('Characters', ['BP_BodyA_StylizedCharacters_ThirdPerson', 'BP_BodyB_StylizedCharacters_ThirdPerson', 'BP_BodyA_StylizedCharacters_Preview', 'BP_BodyB_StylizedCharacters_Preview', 'BP_StylizedCharacters_GameMode',
           'BP_BodyA_AdventurersKit_ThirdPerson', 'BP_BodyB_AdventurersKit_ThirdPerson', 'BP_BodyA_AdventurersKit_Preview', 'BP_BodyB_AdventurersKit_Preview', 'BP_AdventurersKit_GameMode']),
         D('Dummies', ['SKM_DummyA', 'SKM_DummyB', 'SK_DummyA', 'SK_DummyB', 'SKM_DummyA_AdventurersKit', 'SKM_DummyB_AdventurersKit',
